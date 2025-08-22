@@ -290,7 +290,7 @@ export default function Index() {
                     </div>
                     <div className="space-y-4">
                       <h3 className="font-semibold text-lg text-foreground">
-                        Implementation & Distribution
+                        Implementation
                       </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-info/10 rounded-lg border border-info/20">
