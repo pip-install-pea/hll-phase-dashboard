@@ -57,6 +57,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Custom pastel green theme colors
+        "pastel-green": {
+          DEFAULT: "hsl(var(--pastel-green))",
+          light: "hsl(var(--pastel-green-light))",
+          dark: "hsl(var(--pastel-green-dark))",
+        },
+        success: "hsl(var(--success))",
+        warning: "hsl(var(--warning))",
+        info: "hsl(var(--info))",
       },
       borderRadius: {
         lg: "var(--radius)",
