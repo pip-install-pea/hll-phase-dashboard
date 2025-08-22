@@ -143,34 +143,74 @@ export default function Index() {
             </div>
 
             {/* Dashboard Content Area */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-primary" />
-                  {phaseData[activePhase].name} Dashboard
-                </CardTitle>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="outline">Interactive Charts</Badge>
-                  <Badge variant="outline">Real-time Data</Badge>
-                  <Badge variant="outline">6+ Visualizations</Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 min-h-[400px]">
-                  {Array.from({ length: 6 }, (_, i) => (
-                    <Card key={i} className="bg-muted/20 border-dashed border-2 border-muted-foreground/20">
-                      <CardContent className="p-6 flex items-center justify-center">
-                        <div className="text-center">
-                          <BarChart3 className="w-12 h-12 text-muted-foreground mx-auto mb-2" />
-                          <p className="text-sm text-muted-foreground">Chart {i + 1}</p>
-                          <p className="text-xs text-muted-foreground">Interactive visualization</p>
+            {activePhase === "overview" && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <PieChart className="w-5 h-5 text-primary" />
+                    Consolidated Overview Dashboard
+                  </CardTitle>
+                  <div className="flex flex-wrap gap-2">
+                    <Badge variant="outline">All Phases</Badge>
+                    <Badge variant="outline">Real-time Data</Badge>
+                    <Badge variant="outline">Executive Summary</Badge>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="space-y-4">
+                      <h3 className="font-semibold text-lg text-foreground">Phase 1 Summary</h3>
+                      <div className="space-y-3">
+                        <div className="p-4 bg-success/10 rounded-lg border border-success/20">
+                          <p className="text-sm font-medium text-success">Foundation Complete</p>
+                          <p className="text-2xl font-bold text-foreground">18.9K</p>
+                          <p className="text-xs text-muted-foreground">Active Users</p>
                         </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                        <div className="p-4 bg-primary/10 rounded-lg border border-primary/20">
+                          <p className="text-sm font-medium text-primary">Revenue Growth</p>
+                          <p className="text-2xl font-bold text-foreground">$41.2K</p>
+                          <p className="text-xs text-muted-foreground">Monthly Revenue</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-4">
+                      <h3 className="font-semibold text-lg text-foreground">Phase 2 Summary</h3>
+                      <div className="space-y-3">
+                        <div className="p-4 bg-info/10 rounded-lg border border-info/20">
+                          <p className="text-sm font-medium text-info">Scaling Progress</p>
+                          <p className="text-2xl font-bold text-foreground">97%</p>
+                          <p className="text-xs text-muted-foreground">System Capacity</p>
+                        </div>
+                        <div className="p-4 bg-warning/10 rounded-lg border border-warning/20">
+                          <p className="text-sm font-medium text-warning">Optimization</p>
+                          <p className="text-2xl font-bold text-foreground">94%</p>
+                          <p className="text-xs text-muted-foreground">Efficiency Score</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-4">
+                      <h3 className="font-semibold text-lg text-foreground">Phase 3 Summary</h3>
+                      <div className="space-y-3">
+                        <div className="p-4 bg-pastel-green/10 rounded-lg border border-pastel-green/20">
+                          <p className="text-sm font-medium text-pastel-green">Market Expansion</p>
+                          <p className="text-2xl font-bold text-foreground">8</p>
+                          <p className="text-xs text-muted-foreground">Active Regions</p>
+                        </div>
+                        <div className="p-4 bg-success/10 rounded-lg border border-success/20">
+                          <p className="text-sm font-medium text-success">Innovation Pipeline</p>
+                          <p className="text-2xl font-bold text-foreground">21</p>
+                          <p className="text-xs text-muted-foreground">New Features</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {activePhase === "phase1" && <Phase1Dashboard />}
+            {activePhase === "phase2" && <Phase2Dashboard />}
+            {activePhase === "phase3" && <Phase3Dashboard />}
 
             {/* Field Configurator */}
             <Card>
