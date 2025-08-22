@@ -319,7 +319,7 @@ export default function Index() {
                     </div>
                     <div className="space-y-4">
                       <h3 className="font-semibold text-lg text-foreground">
-                        Monitoring & Evaluation
+                        Monitoring
                       </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-pastel-green/10 rounded-lg border border-pastel-green/20">
