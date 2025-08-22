@@ -1,89 +1,66 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  LineChart,
-  Line,
-  AreaChart,
-  Area,
-  BarChart,
-  Bar,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  Radar,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ScatterChart,
-  Scatter,
-} from "recharts";
-import { Zap, Shield, Repeat, Layers, Download, RefreshCw } from "lucide-react";
+import { 
+  LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
+  ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend
+} from 'recharts';
+import { Truck, Package, Users, MapPin, Download, RefreshCw } from "lucide-react";
 
-// Sample data for Phase 2 charts
-const scalabilityData = [
-  { month: "Jan", capacity: 85, usage: 72, efficiency: 88 },
-  { month: "Feb", capacity: 90, usage: 78, efficiency: 92 },
-  { month: "Mar", capacity: 95, usage: 85, efficiency: 89 },
-  { month: "Apr", capacity: 88, usage: 82, efficiency: 93 },
-  { month: "May", capacity: 92, usage: 88, efficiency: 96 },
-  { month: "Jun", capacity: 97, usage: 91, efficiency: 94 },
+// Sample data for Phase 2 - Implementation & Distribution
+const mobileVanDeploymentData = [
+  { region: 'Bangalore Urban', vans: 3, coverage: 85, beneficiaries: 45000 },
+  { region: 'Bangalore Rural', vans: 2, coverage: 70, beneficiaries: 28000 },
+  { region: 'Mysore', vans: 2, coverage: 75, beneficiaries: 32000 },
+  { region: 'Mandya', vans: 1, coverage: 60, beneficiaries: 18000 },
+  { region: 'Hassan', vans: 2, coverage: 80, beneficiaries: 35000 },
+  { region: 'Tumkur', vans: 2, coverage: 72, beneficiaries: 30000 },
 ];
 
-const securityData = [
-  { category: "Authentication", score: 95 },
-  { category: "Authorization", score: 88 },
-  { category: "Data Encryption", score: 92 },
-  { category: "Network Security", score: 85 },
-  { category: "Compliance", score: 90 },
-  { category: "Monitoring", score: 87 },
+const procurementStatusData = [
+  { supplier: 'HLL Lifecare', ordered: 500000, received: 250000, quality_check: 240000, distributed: 180000 },
+  { supplier: 'Partner Supplier A', ordered: 400000, received: 350000, quality_check: 320000, distributed: 280000 },
+  { supplier: 'Partner Supplier B', ordered: 350000, received: 200000, quality_check: 190000, distributed: 150000 },
+  { supplier: 'Partner Supplier C', ordered: 330000, received: 0, quality_check: 0, distributed: 0 },
 ];
 
-const integrationData = [
-  {
-    service: "Payment Gateway",
-    status: "Active",
-    uptime: 99.8,
-    requests: 12500,
-  },
-  { service: "Email Service", status: "Active", uptime: 99.9, requests: 8900 },
-  { service: "Analytics API", status: "Active", uptime: 98.5, requests: 25600 },
-  {
-    service: "SMS Gateway",
-    status: "Maintenance",
-    uptime: 97.2,
-    requests: 4300,
-  },
-  { service: "Storage API", status: "Active", uptime: 99.7, requests: 18200 },
-  { service: "CDN Service", status: "Active", uptime: 99.9, requests: 45000 },
+const awarenessActivitiesData = [
+  { month: 'Month 3', camps: 45, participants: 12500, cups_distributed: 8900 },
+  { month: 'Month 4', camps: 72, participants: 18600, cups_distributed: 14200 },
+  { month: 'Month 5', camps: 89, participants: 23400, cups_distributed: 19800 },
+  { month: 'Month 6', camps: 95, participants: 26800, cups_distributed: 22500 },
+  { month: 'Month 7', camps: 68, participants: 19200, cups_distributed: 16800 },
 ];
 
-const optimizationData = [
-  { metric: "Database Queries", before: 150, after: 45, improvement: 70 },
-  { metric: "API Response Time", before: 2.8, after: 1.2, improvement: 57 },
-  { metric: "Memory Usage", before: 78, after: 52, improvement: 33 },
-  { metric: "CPU Utilization", before: 85, after: 63, improvement: 26 },
-  { metric: "Cache Hit Rate", before: 72, after: 91, improvement: 26 },
+const digitalPlatformMetrics = [
+  { week: 'Week 1', downloads: 1250, registrations: 890, active_users: 560 },
+  { week: 'Week 2', downloads: 2100, registrations: 1450, active_users: 980 },
+  { week: 'Week 3', downloads: 3200, registrations: 2200, active_users: 1650 },
+  { week: 'Week 4', downloads: 4100, registrations: 2850, active_users: 2100 },
+  { week: 'Week 5', downloads: 4800, registrations: 3300, active_users: 2450 },
+  { week: 'Week 6', downloads: 5600, registrations: 3850, active_users: 2800 },
 ];
 
-const reliabilityData = [
-  { week: "W1", uptime: 99.2, mttr: 15, incidents: 3 },
-  { week: "W2", uptime: 99.8, mttr: 8, incidents: 1 },
-  { week: "W3", uptime: 99.5, mttr: 12, incidents: 2 },
-  { week: "W4", uptime: 99.9, mttr: 5, incidents: 1 },
+const beneficiaryTrainingData = [
+  { category: 'Direct Training', target: 400000, completed: 185000, in_progress: 85000, pending: 130000 },
+  { category: 'Digital Training', target: 300000, completed: 45000, in_progress: 125000, pending: 130000 },
+  { category: 'Peer Training', target: 500000, completed: 120000, in_progress: 180000, pending: 200000 },
+  { category: 'Follow-up Training', target: 280000, completed: 25000, in_progress: 55000, pending: 200000 },
 ];
 
-const featureAdoptionData = [
-  { feature: "Advanced Search", adoption: 78, satisfaction: 4.2 },
-  { feature: "Real-time Chat", adoption: 65, satisfaction: 4.5 },
-  { feature: "Custom Dashboard", adoption: 42, satisfaction: 4.0 },
-  { feature: "Mobile App", adoption: 89, satisfaction: 4.3 },
-  { feature: "API Access", adoption: 35, satisfaction: 4.1 },
-  { feature: "Export Tools", adoption: 56, satisfaction: 3.9 },
+const distributionChannelsData = [
+  { name: 'Mobile Vans', percentage: 45, count: 610000, color: '#10B981' },
+  { name: 'Health Centers', percentage: 25, count: 340000, color: '#06B6D4' },
+  { name: 'Community Camps', percentage: 20, count: 272000, color: '#8B5CF6' },
+  { name: 'Digital Platform', percentage: 10, count: 136000, color: '#F59E0B' },
+];
+
+const qualityAssuranceData = [
+  { parameter: 'Product Quality', target: 99, achieved: 97.8, variance: -1.2 },
+  { parameter: 'Packaging Integrity', target: 100, achieved: 99.2, variance: -0.8 },
+  { parameter: 'Delivery Timeline', target: 95, achieved: 92.5, variance: -2.5 },
+  { parameter: 'Training Quality', target: 90, achieved: 94.2, variance: 4.2 },
+  { parameter: 'Beneficiary Satisfaction', target: 85, achieved: 88.7, variance: 3.7 },
 ];
 
 export default function Phase2Dashboard() {
@@ -92,12 +69,8 @@ export default function Phase2Dashboard() {
       {/* Dashboard Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">
-            Phase 2: Scaling & Optimization
-          </h2>
-          <p className="text-muted-foreground">
-            Infrastructure scaling and performance optimization metrics
-          </p>
+          <h2 className="text-2xl font-bold text-foreground">Phase 2: Implementation & Distribution</h2>
+          <p className="text-muted-foreground">Mobile van deployment, awareness camps, and menstrual cup distribution</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm">
@@ -113,148 +86,195 @@ export default function Phase2Dashboard() {
 
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Chart 1: System Scalability */}
+        {/* Chart 1: Mobile Van Deployment & Coverage */}
         <Card className="col-span-1 lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-primary" />
-              System Scalability Metrics
-              <Badge variant="secondary">Live</Badge>
+              <Truck className="w-5 h-5 text-primary" />
+              Mobile Van Deployment & Coverage
+              <Badge variant="secondary">12 Vans Active</Badge>
             </CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <AreaChart data={scalabilityData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
-                <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
+              <BarChart data={mobileVanDeploymentData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="region" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
+                <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
                 />
                 <Legend />
-                <Area
-                  type="monotone"
-                  dataKey="capacity"
-                  stackId="1"
-                  stroke="hsl(var(--primary))"
-                  fill="hsl(var(--primary))"
-                  fillOpacity={0.6}
-                  name="System Capacity %"
+                <Bar yAxisId="left" dataKey="vans" fill="hsl(var(--primary))" name="Vans Deployed" />
+                <Bar yAxisId="left" dataKey="coverage" fill="hsl(var(--success))" name="Coverage %" />
+                <Line yAxisId="right" dataKey="beneficiaries" stroke="hsl(var(--info))" name="Beneficiaries Reached" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 2: Procurement & Supply Chain Status */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Package className="w-5 h-5 text-success" />
+              Procurement Status
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={procurementStatusData} layout="horizontal">
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
+                <YAxis 
+                  dataKey="supplier" 
+                  type="category" 
+                  width={130}
+                  stroke="hsl(var(--muted-foreground))" 
+                  tick={{ fontSize: 10 }}
                 />
-                <Area
-                  type="monotone"
-                  dataKey="usage"
-                  stackId="2"
-                  stroke="hsl(var(--success))"
-                  fill="hsl(var(--success))"
-                  fillOpacity={0.6}
-                  name="Resource Usage %"
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
                 />
-                <Area
-                  type="monotone"
-                  dataKey="efficiency"
-                  stackId="3"
-                  stroke="hsl(var(--info))"
-                  fill="hsl(var(--info))"
+                <Legend />
+                <Bar dataKey="ordered" fill="hsl(var(--muted))" name="Ordered" />
+                <Bar dataKey="received" fill="hsl(var(--warning))" name="Received" />
+                <Bar dataKey="quality_check" fill="hsl(var(--info))" name="Quality Checked" />
+                <Bar dataKey="distributed" fill="hsl(var(--primary))" name="Distributed" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 3: Awareness Activities Timeline */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="w-5 h-5 text-info" />
+              Awareness Activities
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <AreaChart data={awarenessActivitiesData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
+                />
+                <Legend />
+                <Area 
+                  type="monotone" 
+                  dataKey="camps" 
+                  stackId="1" 
+                  stroke="hsl(var(--primary))" 
+                  fill="hsl(var(--primary))" 
                   fillOpacity={0.6}
-                  name="Efficiency %"
+                  name="Camps Conducted"
+                />
+                <Area 
+                  type="monotone" 
+                  dataKey="participants" 
+                  stackId="2" 
+                  stroke="hsl(var(--success))" 
+                  fill="hsl(var(--success))" 
+                  fillOpacity={0.6}
+                  name="Participants"
                 />
               </AreaChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        {/* Chart 2: Security Assessment */}
+        {/* Chart 4: Digital Platform Performance */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Shield className="w-5 h-5 text-success" />
-              Security Assessment
-            </CardTitle>
+            <CardTitle>Digital Platform Performance</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
-              <RadarChart data={securityData}>
-                <PolarGrid stroke="hsl(var(--border))" />
-                <PolarAngleAxis
-                  dataKey="category"
-                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+              <LineChart data={digitalPlatformMetrics}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
                 />
-                <PolarRadiusAxis
-                  angle={90}
-                  domain={[0, 100]}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
-                />
-                <Radar
-                  name="Security Score"
-                  dataKey="score"
-                  stroke="hsl(var(--primary))"
-                  fill="hsl(var(--primary))"
-                  fillOpacity={0.3}
+                <Legend />
+                <Line 
+                  type="monotone" 
+                  dataKey="downloads" 
+                  stroke="hsl(var(--primary))" 
                   strokeWidth={2}
+                  name="App Downloads"
                 />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
+                <Line 
+                  type="monotone" 
+                  dataKey="registrations" 
+                  stroke="hsl(var(--success))" 
+                  strokeWidth={2}
+                  name="User Registrations"
                 />
-              </RadarChart>
+                <Line 
+                  type="monotone" 
+                  dataKey="active_users" 
+                  stroke="hsl(var(--info))" 
+                  strokeWidth={2}
+                  name="Active Users"
+                />
+              </LineChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        {/* Chart 3: Integration Status */}
+        {/* Chart 5: Beneficiary Training Progress */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Layers className="w-5 h-5 text-info" />
-              Integration Services
-            </CardTitle>
+            <CardTitle>Beneficiary Training Progress</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-3">
-              {integrationData.map((service) => (
-                <div
-                  key={service.service}
-                  className="p-3 bg-muted/30 rounded-lg"
-                >
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="font-medium text-sm">
-                      {service.service}
+            <div className="space-y-4">
+              {beneficiaryTrainingData.map((training) => (
+                <div key={training.category} className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium text-sm">{training.category}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {training.completed.toLocaleString()} / {training.target.toLocaleString()}
                     </span>
-                    <Badge
-                      variant={
-                        service.status === "Active" ? "default" : "destructive"
-                      }
-                      className={
-                        service.status === "Active"
-                          ? "bg-success/10 text-success"
-                          : ""
-                      }
-                    >
-                      {service.status}
-                    </Badge>
                   </div>
-                  <div className="grid grid-cols-2 gap-4 text-xs">
-                    <div>
-                      <span className="text-muted-foreground">Uptime: </span>
-                      <span className="font-medium">{service.uptime}%</span>
+                  <div className="w-full bg-muted rounded-full h-3">
+                    <div className="flex h-3 rounded-full overflow-hidden">
+                      <div 
+                        className="bg-primary transition-all duration-300"
+                        style={{ width: `${(training.completed / training.target) * 100}%` }}
+                      />
+                      <div 
+                        className="bg-warning transition-all duration-300"
+                        style={{ width: `${(training.in_progress / training.target) * 100}%` }}
+                      />
                     </div>
-                    <div>
-                      <span className="text-muted-foreground">Requests: </span>
-                      <span className="font-medium">
-                        {service.requests.toLocaleString()}
-                      </span>
-                    </div>
+                  </div>
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>Completed: {Math.round((training.completed / training.target) * 100)}%</span>
+                    <span>In Progress: {Math.round((training.in_progress / training.target) * 100)}%</span>
                   </div>
                 </div>
               ))}
@@ -262,142 +282,82 @@ export default function Phase2Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Chart 4: Performance Optimization */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Performance Optimization Results</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={optimizationData} layout="horizontal">
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
-                <YAxis
-                  dataKey="metric"
-                  type="category"
-                  width={120}
-                  stroke="hsl(var(--muted-foreground))"
-                  tick={{ fontSize: 11 }}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
-                />
-                <Legend />
-                <Bar dataKey="before" fill="hsl(var(--muted))" name="Before" />
-                <Bar dataKey="after" fill="hsl(var(--primary))" name="After" />
-              </BarChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-
-        {/* Chart 5: System Reliability */}
+        {/* Chart 6: Distribution Channels */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Repeat className="w-5 h-5 text-warning" />
-              System Reliability
+              <MapPin className="w-5 h-5 text-warning" />
+              Distribution Channels
             </CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
-              <LineChart data={reliabilityData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" />
-                <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" />
-                <YAxis
-                  yAxisId="right"
-                  orientation="right"
-                  stroke="hsl(var(--muted-foreground))"
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
+              <PieChart>
+                <Pie
+                  data={distributionChannelsData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={40}
+                  outerRadius={80}
+                  paddingAngle={5}
+                  dataKey="percentage"
+                >
+                  {distributionChannelsData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
                   }}
+                  formatter={(value, name, props) => [
+                    `${value}% (${props.payload.count.toLocaleString()} units)`,
+                    props.payload.name
+                  ]}
                 />
                 <Legend />
-                <Line
-                  yAxisId="left"
-                  type="monotone"
-                  dataKey="uptime"
-                  stroke="hsl(var(--success))"
-                  strokeWidth={2}
-                  name="Uptime %"
-                />
-                <Line
-                  yAxisId="right"
-                  type="monotone"
-                  dataKey="mttr"
-                  stroke="hsl(var(--warning))"
-                  strokeWidth={2}
-                  name="MTTR (min)"
-                />
-                <Line
-                  yAxisId="right"
-                  type="monotone"
-                  dataKey="incidents"
-                  stroke="hsl(var(--destructive))"
-                  strokeWidth={2}
-                  name="Incidents"
-                />
-              </LineChart>
+              </PieChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        {/* Chart 6: Feature Adoption vs Satisfaction */}
-        <Card>
+        {/* Chart 7: Quality Assurance Metrics */}
+        <Card className="col-span-1 lg:col-span-2">
           <CardHeader>
-            <CardTitle>Feature Adoption vs Satisfaction</CardTitle>
+            <CardTitle>Quality Assurance Metrics</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={250}>
-              <ScatterChart data={featureAdoptionData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis
-                  dataKey="adoption"
-                  name="Adoption Rate %"
-                  stroke="hsl(var(--muted-foreground))"
-                />
-                <YAxis
-                  dataKey="satisfaction"
-                  name="Satisfaction Score"
-                  stroke="hsl(var(--muted-foreground))"
-                />
-                <Tooltip
-                  cursor={{ strokeDasharray: "3 3" }}
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
-                  formatter={(value, name, props) => [
-                    `${value}${name === "adoption" ? "%" : ""}`,
-                    name === "adoption"
-                      ? "Adoption Rate"
-                      : "Satisfaction Score",
-                  ]}
-                  labelFormatter={(label, payload) =>
-                    payload?.[0]?.payload?.feature || ""
-                  }
-                />
-                <Scatter fill="hsl(var(--primary))" />
-              </ScatterChart>
-            </ResponsiveContainer>
+            <div className="space-y-4">
+              {qualityAssuranceData.map((metric) => (
+                <div key={metric.parameter} className="p-4 bg-muted/30 rounded-lg">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="font-medium text-sm">{metric.parameter}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm">Target: {metric.target}%</span>
+                      <Badge 
+                        variant={metric.variance >= 0 ? 'default' : 'destructive'}
+                        className={metric.variance >= 0 ? 'bg-success/10 text-success' : ''}
+                      >
+                        {metric.variance >= 0 ? '+' : ''}{metric.variance}%
+                      </Badge>
+                    </div>
+                  </div>
+                  <div className="w-full bg-muted rounded-full h-2 mb-1">
+                    <div 
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        metric.achieved >= metric.target ? 'bg-success' : 'bg-warning'
+                      }`}
+                      style={{ width: `${Math.min((metric.achieved / metric.target) * 100, 100)}%` }}
+                    />
+                  </div>
+                  <div className="text-right text-sm text-muted-foreground">
+                    Achieved: {metric.achieved}%
+                  </div>
+                </div>
+              ))}
+            </div>
           </CardContent>
         </Card>
       </div>
