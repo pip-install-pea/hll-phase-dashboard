@@ -3,7 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Bell,
   Settings,
@@ -70,12 +76,13 @@ const districts = [
   "Tumkur",
   "Hubli",
   "Mangalore",
-  "Belgaum"
+  "Belgaum",
 ];
 
 export default function Index() {
   const [activePhase, setActivePhase] = useState<Phase>("overview");
-  const [selectedDistrict, setSelectedDistrict] = useState<string>("All Districts");
+  const [selectedDistrict, setSelectedDistrict] =
+    useState<string>("All Districts");
   const [watchedFields, setWatchedFields] = useState<string[]>([
     "beneficiaries",
     "distribution",
@@ -150,7 +157,10 @@ export default function Index() {
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Select value={selectedDistrict} onValueChange={setSelectedDistrict}>
+              <Select
+                value={selectedDistrict}
+                onValueChange={setSelectedDistrict}
+              >
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Select District" />
                 </SelectTrigger>
