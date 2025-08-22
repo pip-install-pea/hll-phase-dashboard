@@ -30,28 +30,28 @@ interface PhaseData {
 
 const phaseData: Record<Phase, PhaseData> = {
   overview: {
-    name: "Project Overview",
+    name: "Overview",
     progress: 18,
     status: "active",
     startDate: "",
     endDate: "",
   },
   phase1: {
-    name: "Planning & Preparation",
+    name: "Planning",
     progress: 35,
     status: "active",
     startDate: "Month 1",
     endDate: "Month 2",
   },
   phase2: {
-    name: "Implementation & Distribution",
+    name: "Implementation",
     progress: 15,
     status: "pending",
     startDate: "Month 3",
     endDate: "Month 7",
   },
   phase3: {
-    name: "Monitoring & Evaluation",
+    name: "Monitoring",
     progress: 5,
     status: "pending",
     startDate: "Month 6",
