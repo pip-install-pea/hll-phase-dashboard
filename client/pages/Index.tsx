@@ -261,7 +261,7 @@ export default function Index() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="space-y-4">
                       <h3 className="font-semibold text-lg text-foreground">
-                        Planning & Preparation
+                        Planning
                       </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-success/10 rounded-lg border border-success/20">
