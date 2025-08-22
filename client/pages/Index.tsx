@@ -130,7 +130,8 @@ export default function Index() {
                 Menstrual Cup Awareness & Distribution
               </h1>
               <p className="text-muted-foreground">
-                Empowering 9.2 Lakh Female Construction Workers | HLL Lifecare Limited
+                Empowering 9.2 Lakh Female Construction Workers | HLL Lifecare
+                Limited
               </p>
             </div>
             <div className="flex items-center gap-4">

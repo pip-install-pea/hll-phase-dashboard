@@ -1,60 +1,169 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { 
-  LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell, 
-  ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend 
-} from 'recharts';
-import { FileText, Users, Target, CheckCircle, Download, RefreshCw } from "lucide-react";
+import {
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from "recharts";
+import {
+  FileText,
+  Users,
+  Target,
+  CheckCircle,
+  Download,
+  RefreshCw,
+} from "lucide-react";
 
 // Sample data for Phase 1 - Planning & Preparation
 const surveyProgressData = [
-  { division: 'Bangalore Urban', target: 100, completed: 85, pending: 15 },
-  { division: 'Bangalore Rural', target: 100, completed: 72, pending: 28 },
-  { division: 'Mysore', target: 100, completed: 90, pending: 10 },
-  { division: 'Mandya', target: 100, completed: 65, pending: 35 },
-  { division: 'Hassan', target: 100, completed: 78, pending: 22 },
-  { division: 'Tumkur', target: 100, completed: 82, pending: 18 },
+  { division: "Bangalore Urban", target: 100, completed: 85, pending: 15 },
+  { division: "Bangalore Rural", target: 100, completed: 72, pending: 28 },
+  { division: "Mysore", target: 100, completed: 90, pending: 10 },
+  { division: "Mandya", target: 100, completed: 65, pending: 35 },
+  { division: "Hassan", target: 100, completed: 78, pending: 22 },
+  { division: "Tumkur", target: 100, completed: 82, pending: 18 },
 ];
 
 const iecMaterialStatus = [
-  { material: 'Posters', status: 'Completed', progress: 100, target: 5000 },
-  { material: 'Brochures', status: 'In Progress', progress: 75, target: 10000 },
-  { material: 'Videos', status: 'In Progress', progress: 60, target: 12 },
-  { material: 'Audio Clips', status: 'Pending', progress: 25, target: 8 },
-  { material: 'Banners', status: 'Completed', progress: 100, target: 500 },
+  { material: "Posters", status: "Completed", progress: 100, target: 5000 },
+  { material: "Brochures", status: "In Progress", progress: 75, target: 10000 },
+  { material: "Videos", status: "In Progress", progress: 60, target: 12 },
+  { material: "Audio Clips", status: "Pending", progress: 25, target: 8 },
+  { material: "Banners", status: "Completed", progress: 100, target: 500 },
 ];
 
 const trainingPlanData = [
-  { role: 'Master Trainers', planned: 50, completed: 35, inProgress: 10, pending: 5 },
-  { role: 'Field Coordinators', planned: 200, completed: 120, inProgress: 45, pending: 35 },
-  { role: 'Community Workers', planned: 500, completed: 0, inProgress: 0, pending: 500 },
-  { role: 'Medical Staff', planned: 100, completed: 60, inProgress: 25, pending: 15 },
+  {
+    role: "Master Trainers",
+    planned: 50,
+    completed: 35,
+    inProgress: 10,
+    pending: 5,
+  },
+  {
+    role: "Field Coordinators",
+    planned: 200,
+    completed: 120,
+    inProgress: 45,
+    pending: 35,
+  },
+  {
+    role: "Community Workers",
+    planned: 500,
+    completed: 0,
+    inProgress: 0,
+    pending: 500,
+  },
+  {
+    role: "Medical Staff",
+    planned: 100,
+    completed: 60,
+    inProgress: 25,
+    pending: 15,
+  },
 ];
 
 const beneficiaryMappingData = [
-  { region: 'Bangalore', identified: 185000, verified: 140000, registered: 95000 },
-  { region: 'Mysore', identified: 145000, verified: 110000, registered: 75000 },
-  { region: 'Hubli', identified: 125000, verified: 95000, registered: 65000 },
-  { region: 'Mangalore', identified: 95000, verified: 75000, registered: 50000 },
-  { region: 'Belgaum', identified: 115000, verified: 85000, registered: 60000 },
-  { region: 'Others', identified: 255000, verified: 195000, registered: 135000 },
+  {
+    region: "Bangalore",
+    identified: 185000,
+    verified: 140000,
+    registered: 95000,
+  },
+  { region: "Mysore", identified: 145000, verified: 110000, registered: 75000 },
+  { region: "Hubli", identified: 125000, verified: 95000, registered: 65000 },
+  {
+    region: "Mangalore",
+    identified: 95000,
+    verified: 75000,
+    registered: 50000,
+  },
+  { region: "Belgaum", identified: 115000, verified: 85000, registered: 60000 },
+  {
+    region: "Others",
+    identified: 255000,
+    verified: 195000,
+    registered: 135000,
+  },
 ];
 
 const milestoneProgress = [
-  { milestone: 'Project Kick-off', planned: 'Month 1 Week 1', actual: 'Month 1 Week 1', status: 'Completed' },
-  { milestone: 'Baseline Survey Design', planned: 'Month 1 Week 2', actual: 'Month 1 Week 2', status: 'Completed' },
-  { milestone: 'Survey Implementation', planned: 'Month 1 Week 3-4', actual: 'Month 1 Week 3', status: 'In Progress' },
-  { milestone: 'IEC Material Development', planned: 'Month 1-2', actual: 'Month 1 Week 4', status: 'In Progress' },
-  { milestone: 'Training Module Preparation', planned: 'Month 2 Week 1-2', actual: 'Not Started', status: 'Pending' },
-  { milestone: 'Stakeholder Mapping', planned: 'Month 2 Week 3', actual: 'Not Started', status: 'Pending' },
+  {
+    milestone: "Project Kick-off",
+    planned: "Month 1 Week 1",
+    actual: "Month 1 Week 1",
+    status: "Completed",
+  },
+  {
+    milestone: "Baseline Survey Design",
+    planned: "Month 1 Week 2",
+    actual: "Month 1 Week 2",
+    status: "Completed",
+  },
+  {
+    milestone: "Survey Implementation",
+    planned: "Month 1 Week 3-4",
+    actual: "Month 1 Week 3",
+    status: "In Progress",
+  },
+  {
+    milestone: "IEC Material Development",
+    planned: "Month 1-2",
+    actual: "Month 1 Week 4",
+    status: "In Progress",
+  },
+  {
+    milestone: "Training Module Preparation",
+    planned: "Month 2 Week 1-2",
+    actual: "Not Started",
+    status: "Pending",
+  },
+  {
+    milestone: "Stakeholder Mapping",
+    planned: "Month 2 Week 3",
+    actual: "Not Started",
+    status: "Pending",
+  },
 ];
 
 const budgetUtilizationData = [
-  { category: 'Baseline Survey', allocated: 2500000, utilized: 1750000, percentage: 70 },
-  { category: 'IEC Material Development', allocated: 5000000, utilized: 3250000, percentage: 65 },
-  { category: 'Training Preparation', allocated: 1500000, utilized: 450000, percentage: 30 },
-  { category: 'Project Management', allocated: 1000000, utilized: 600000, percentage: 60 },
+  {
+    category: "Baseline Survey",
+    allocated: 2500000,
+    utilized: 1750000,
+    percentage: 70,
+  },
+  {
+    category: "IEC Material Development",
+    allocated: 5000000,
+    utilized: 3250000,
+    percentage: 65,
+  },
+  {
+    category: "Training Preparation",
+    allocated: 1500000,
+    utilized: 450000,
+    percentage: 30,
+  },
+  {
+    category: "Project Management",
+    allocated: 1000000,
+    utilized: 600000,
+    percentage: 60,
+  },
 ];
 
 export default function Phase1Dashboard() {
@@ -63,8 +172,12 @@ export default function Phase1Dashboard() {
       {/* Dashboard Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Phase 1: Planning & Preparation</h2>
-          <p className="text-muted-foreground">Baseline survey, IEC material development, and training preparation</p>
+          <h2 className="text-2xl font-bold text-foreground">
+            Phase 1: Planning & Preparation
+          </h2>
+          <p className="text-muted-foreground">
+            Baseline survey, IEC material development, and training preparation
+          </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm">
@@ -92,19 +205,36 @@ export default function Phase1Dashboard() {
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={surveyProgressData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="division" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
+                <XAxis
+                  dataKey="division"
+                  stroke="hsl(var(--muted-foreground))"
+                  angle={-45}
+                  textAnchor="end"
+                  height={80}
+                />
                 <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: 'hsl(var(--card))', 
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px'
-                  }} 
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
                 />
                 <Legend />
-                <Bar dataKey="completed" fill="hsl(var(--primary))" name="Completed %" />
-                <Bar dataKey="pending" fill="hsl(var(--muted))" name="Pending %" />
+                <Bar
+                  dataKey="completed"
+                  fill="hsl(var(--primary))"
+                  name="Completed %"
+                />
+                <Bar
+                  dataKey="pending"
+                  fill="hsl(var(--muted))"
+                  name="Pending %"
+                />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -123,20 +253,33 @@ export default function Phase1Dashboard() {
               {iecMaterialStatus.map((material) => (
                 <div key={material.material} className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="font-medium text-sm">{material.material}</span>
+                    <span className="font-medium text-sm">
+                      {material.material}
+                    </span>
                     <div className="flex items-center gap-2">
-                      <Badge 
-                        variant={material.status === 'Completed' ? 'default' : 
-                               material.status === 'In Progress' ? 'secondary' : 'outline'}
-                        className={material.status === 'Completed' ? 'bg-success/10 text-success' : ''}
+                      <Badge
+                        variant={
+                          material.status === "Completed"
+                            ? "default"
+                            : material.status === "In Progress"
+                              ? "secondary"
+                              : "outline"
+                        }
+                        className={
+                          material.status === "Completed"
+                            ? "bg-success/10 text-success"
+                            : ""
+                        }
                       >
                         {material.status}
                       </Badge>
-                      <span className="text-sm text-muted-foreground">{material.progress}%</span>
+                      <span className="text-sm text-muted-foreground">
+                        {material.progress}%
+                      </span>
                     </div>
                   </div>
                   <div className="w-full bg-muted rounded-full h-2">
-                    <div 
+                    <div
                       className="bg-primary h-2 rounded-full transition-all duration-300"
                       style={{ width: `${material.progress}%` }}
                     />
@@ -161,26 +304,41 @@ export default function Phase1Dashboard() {
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={trainingPlanData} layout="horizontal">
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
                 <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
-                <YAxis 
-                  dataKey="role" 
-                  type="category" 
+                <YAxis
+                  dataKey="role"
+                  type="category"
                   width={120}
-                  stroke="hsl(var(--muted-foreground))" 
+                  stroke="hsl(var(--muted-foreground))"
                   tick={{ fontSize: 11 }}
                 />
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: 'hsl(var(--card))', 
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px'
-                  }} 
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
                 />
                 <Legend />
-                <Bar dataKey="completed" fill="hsl(var(--success))" name="Completed" />
-                <Bar dataKey="inProgress" fill="hsl(var(--warning))" name="In Progress" />
-                <Bar dataKey="pending" fill="hsl(var(--muted))" name="Pending" />
+                <Bar
+                  dataKey="completed"
+                  fill="hsl(var(--success))"
+                  name="Completed"
+                />
+                <Bar
+                  dataKey="inProgress"
+                  fill="hsl(var(--warning))"
+                  name="In Progress"
+                />
+                <Bar
+                  dataKey="pending"
+                  fill="hsl(var(--muted))"
+                  name="Pending"
+                />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -194,41 +352,44 @@ export default function Phase1Dashboard() {
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
               <AreaChart data={beneficiaryMappingData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
                 <XAxis dataKey="region" stroke="hsl(var(--muted-foreground))" />
                 <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: 'hsl(var(--card))', 
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px'
-                  }} 
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
                 />
                 <Legend />
-                <Area 
-                  type="monotone" 
-                  dataKey="identified" 
-                  stackId="1" 
-                  stroke="hsl(var(--muted-foreground))" 
-                  fill="hsl(var(--muted))" 
+                <Area
+                  type="monotone"
+                  dataKey="identified"
+                  stackId="1"
+                  stroke="hsl(var(--muted-foreground))"
+                  fill="hsl(var(--muted))"
                   fillOpacity={0.6}
                   name="Identified"
                 />
-                <Area 
-                  type="monotone" 
-                  dataKey="verified" 
-                  stackId="2" 
-                  stroke="hsl(var(--warning))" 
-                  fill="hsl(var(--warning))" 
+                <Area
+                  type="monotone"
+                  dataKey="verified"
+                  stackId="2"
+                  stroke="hsl(var(--warning))"
+                  fill="hsl(var(--warning))"
                   fillOpacity={0.6}
                   name="Verified"
                 />
-                <Area 
-                  type="monotone" 
-                  dataKey="registered" 
-                  stackId="3" 
-                  stroke="hsl(var(--primary))" 
-                  fill="hsl(var(--primary))" 
+                <Area
+                  type="monotone"
+                  dataKey="registered"
+                  stackId="3"
+                  stroke="hsl(var(--primary))"
+                  fill="hsl(var(--primary))"
                   fillOpacity={0.6}
                   name="Registered"
                 />
@@ -248,17 +409,29 @@ export default function Phase1Dashboard() {
           <CardContent>
             <div className="space-y-4">
               {milestoneProgress.map((milestone, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
+                <div
+                  key={index}
+                  className="flex items-center justify-between p-3 bg-muted/30 rounded-lg"
+                >
                   <div className="flex-1">
                     <p className="font-medium text-sm">{milestone.milestone}</p>
                     <p className="text-xs text-muted-foreground">
                       Planned: {milestone.planned} | Actual: {milestone.actual}
                     </p>
                   </div>
-                  <Badge 
-                    variant={milestone.status === 'Completed' ? 'default' : 
-                           milestone.status === 'In Progress' ? 'secondary' : 'outline'}
-                    className={milestone.status === 'Completed' ? 'bg-success/10 text-success' : ''}
+                  <Badge
+                    variant={
+                      milestone.status === "Completed"
+                        ? "default"
+                        : milestone.status === "In Progress"
+                          ? "secondary"
+                          : "outline"
+                    }
+                    className={
+                      milestone.status === "Completed"
+                        ? "bg-success/10 text-success"
+                        : ""
+                    }
                   >
                     {milestone.status}
                   </Badge>
@@ -276,29 +449,40 @@ export default function Phase1Dashboard() {
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={budgetUtilizationData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis 
-                  dataKey="category" 
-                  stroke="hsl(var(--muted-foreground))" 
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
+                <XAxis
+                  dataKey="category"
+                  stroke="hsl(var(--muted-foreground))"
                   angle={-45}
                   textAnchor="end"
                   height={80}
                 />
                 <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: 'hsl(var(--card))', 
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px'
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
                   }}
                   formatter={(value, name) => [
-                    `₹${value.toLocaleString()}`, 
-                    name === 'allocated' ? 'Allocated' : 'Utilized'
+                    `₹${value.toLocaleString()}`,
+                    name === "allocated" ? "Allocated" : "Utilized",
                   ]}
                 />
                 <Legend />
-                <Bar dataKey="allocated" fill="hsl(var(--muted))" name="Allocated" />
-                <Bar dataKey="utilized" fill="hsl(var(--primary))" name="Utilized" />
+                <Bar
+                  dataKey="allocated"
+                  fill="hsl(var(--muted))"
+                  name="Allocated"
+                />
+                <Bar
+                  dataKey="utilized"
+                  fill="hsl(var(--primary))"
+                  name="Utilized"
+                />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
