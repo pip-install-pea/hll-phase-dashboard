@@ -3,7 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Bell, Settings, TrendingUp, Users, BarChart3, PieChart, Activity, Calendar } from "lucide-react";
+import {
+  Bell,
+  Settings,
+  TrendingUp,
+  Users,
+  BarChart3,
+  PieChart,
+  Activity,
+  Calendar,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import Phase1Dashboard from "@/components/dashboards/Phase1Dashboard";
 import Phase2Dashboard from "@/components/dashboards/Phase2Dashboard";
@@ -20,27 +29,94 @@ interface PhaseData {
 }
 
 const phaseData: Record<Phase, PhaseData> = {
-  overview: { name: "Overview", progress: 65, status: "active", startDate: "", endDate: "" },
-  phase1: { name: "Phase 1", progress: 85, status: "completed", startDate: "Jan 15", endDate: "Mar 15" },
-  phase2: { name: "Phase 2", progress: 60, status: "active", startDate: "Mar 16", endDate: "Jun 15" },
-  phase3: { name: "Phase 3", progress: 25, status: "pending", startDate: "Jun 16", endDate: "Sep 15" },
+  overview: {
+    name: "Overview",
+    progress: 65,
+    status: "active",
+    startDate: "",
+    endDate: "",
+  },
+  phase1: {
+    name: "Phase 1",
+    progress: 85,
+    status: "completed",
+    startDate: "Jan 15",
+    endDate: "Mar 15",
+  },
+  phase2: {
+    name: "Phase 2",
+    progress: 60,
+    status: "active",
+    startDate: "Mar 16",
+    endDate: "Jun 15",
+  },
+  phase3: {
+    name: "Phase 3",
+    progress: 25,
+    status: "pending",
+    startDate: "Jun 16",
+    endDate: "Sep 15",
+  },
 };
 
 export default function Index() {
   const [activePhase, setActivePhase] = useState<Phase>("overview");
-  const [watchedFields, setWatchedFields] = useState<string[]>(["revenue", "users", "engagement"]);
+  const [watchedFields, setWatchedFields] = useState<string[]>([
+    "revenue",
+    "users",
+    "engagement",
+  ]);
 
   const notifications = [
-    { id: 1, message: "Phase 2 milestone achieved", time: "2 hours ago", type: "success" },
-    { id: 2, message: "Baseline survey response rate: 78%", time: "4 hours ago", type: "info" },
-    { id: 3, message: "Review required for Phase 3 planning", time: "1 day ago", type: "warning" },
+    {
+      id: 1,
+      message: "Phase 2 milestone achieved",
+      time: "2 hours ago",
+      type: "success",
+    },
+    {
+      id: 2,
+      message: "Baseline survey response rate: 78%",
+      time: "4 hours ago",
+      type: "info",
+    },
+    {
+      id: 3,
+      message: "Review required for Phase 3 planning",
+      time: "1 day ago",
+      type: "warning",
+    },
   ];
 
   const analyticsCards = [
-    { title: "Total Users", value: "12,453", change: "+12%", icon: Users, color: "text-pastel-green" },
-    { title: "Engagement Rate", value: "78.2%", change: "+5.4%", icon: TrendingUp, color: "text-success" },
-    { title: "Survey Completion", value: "89.1%", change: "+2.1%", icon: BarChart3, color: "text-info" },
-    { title: "Phase Progress", value: "65%", change: "+8%", icon: Activity, color: "text-pastel-green-dark" },
+    {
+      title: "Total Users",
+      value: "12,453",
+      change: "+12%",
+      icon: Users,
+      color: "text-pastel-green",
+    },
+    {
+      title: "Engagement Rate",
+      value: "78.2%",
+      change: "+5.4%",
+      icon: TrendingUp,
+      color: "text-success",
+    },
+    {
+      title: "Survey Completion",
+      value: "89.1%",
+      change: "+2.1%",
+      icon: BarChart3,
+      color: "text-info",
+    },
+    {
+      title: "Phase Progress",
+      value: "65%",
+      change: "+8%",
+      icon: Activity,
+      color: "text-pastel-green-dark",
+    },
   ];
 
   return (
@@ -50,8 +126,12 @@ export default function Index() {
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Project Dashboard</h1>
-              <p className="text-muted-foreground">Monitor and manage your three-phase project</p>
+              <h1 className="text-2xl font-bold text-foreground">
+                Project Dashboard
+              </h1>
+              <p className="text-muted-foreground">
+                Monitor and manage your three-phase project
+              </p>
             </div>
             <div className="flex items-center gap-4">
               <Button variant="outline" size="sm">
@@ -91,15 +171,21 @@ export default function Index() {
                         variant={activePhase === phase ? "default" : "outline"}
                         className={cn(
                           "w-full mb-3 justify-start",
-                          activePhase === phase && "bg-primary text-primary-foreground"
+                          activePhase === phase &&
+                            "bg-primary text-primary-foreground",
                         )}
                         onClick={() => setActivePhase(phase)}
                       >
                         <span className="flex items-center gap-2">
                           {phaseData[phase].name}
-                          <Badge 
-                            variant={phaseData[phase].status === "completed" ? "default" : 
-                                   phaseData[phase].status === "active" ? "secondary" : "outline"}
+                          <Badge
+                            variant={
+                              phaseData[phase].status === "completed"
+                                ? "default"
+                                : phaseData[phase].status === "active"
+                                  ? "secondary"
+                                  : "outline"
+                            }
                             className="ml-auto"
                           >
                             {phaseData[phase].status}
@@ -108,13 +194,21 @@ export default function Index() {
                       </Button>
                       <div className="space-y-2">
                         <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">Progress</span>
-                          <span className="font-medium">{phaseData[phase].progress}%</span>
+                          <span className="text-muted-foreground">
+                            Progress
+                          </span>
+                          <span className="font-medium">
+                            {phaseData[phase].progress}%
+                          </span>
                         </div>
-                        <Progress value={phaseData[phase].progress} className="h-2" />
+                        <Progress
+                          value={phaseData[phase].progress}
+                          className="h-2"
+                        />
                         {phase !== "overview" && (
                           <div className="text-xs text-muted-foreground">
-                            {phaseData[phase].startDate} - {phaseData[phase].endDate}
+                            {phaseData[phase].startDate} -{" "}
+                            {phaseData[phase].endDate}
                           </div>
                         )}
                       </div>
@@ -131,9 +225,15 @@ export default function Index() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-medium text-muted-foreground">{card.title}</p>
-                        <p className="text-2xl font-bold text-foreground">{card.value}</p>
-                        <p className={cn("text-sm font-medium", card.color)}>{card.change}</p>
+                        <p className="text-sm font-medium text-muted-foreground">
+                          {card.title}
+                        </p>
+                        <p className="text-2xl font-bold text-foreground">
+                          {card.value}
+                        </p>
+                        <p className={cn("text-sm font-medium", card.color)}>
+                          {card.change}
+                        </p>
                       </div>
                       <card.icon className={cn("w-8 h-8", card.color)} />
                     </div>
@@ -159,47 +259,89 @@ export default function Index() {
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="space-y-4">
-                      <h3 className="font-semibold text-lg text-foreground">Phase 1 Summary</h3>
+                      <h3 className="font-semibold text-lg text-foreground">
+                        Phase 1 Summary
+                      </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-success/10 rounded-lg border border-success/20">
-                          <p className="text-sm font-medium text-success">Foundation Complete</p>
-                          <p className="text-2xl font-bold text-foreground">18.9K</p>
-                          <p className="text-xs text-muted-foreground">Active Users</p>
+                          <p className="text-sm font-medium text-success">
+                            Foundation Complete
+                          </p>
+                          <p className="text-2xl font-bold text-foreground">
+                            18.9K
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Active Users
+                          </p>
                         </div>
                         <div className="p-4 bg-primary/10 rounded-lg border border-primary/20">
-                          <p className="text-sm font-medium text-primary">Revenue Growth</p>
-                          <p className="text-2xl font-bold text-foreground">$41.2K</p>
-                          <p className="text-xs text-muted-foreground">Monthly Revenue</p>
+                          <p className="text-sm font-medium text-primary">
+                            Revenue Growth
+                          </p>
+                          <p className="text-2xl font-bold text-foreground">
+                            $41.2K
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Monthly Revenue
+                          </p>
                         </div>
                       </div>
                     </div>
                     <div className="space-y-4">
-                      <h3 className="font-semibold text-lg text-foreground">Phase 2 Summary</h3>
+                      <h3 className="font-semibold text-lg text-foreground">
+                        Phase 2 Summary
+                      </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-info/10 rounded-lg border border-info/20">
-                          <p className="text-sm font-medium text-info">Scaling Progress</p>
-                          <p className="text-2xl font-bold text-foreground">97%</p>
-                          <p className="text-xs text-muted-foreground">System Capacity</p>
+                          <p className="text-sm font-medium text-info">
+                            Scaling Progress
+                          </p>
+                          <p className="text-2xl font-bold text-foreground">
+                            97%
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            System Capacity
+                          </p>
                         </div>
                         <div className="p-4 bg-warning/10 rounded-lg border border-warning/20">
-                          <p className="text-sm font-medium text-warning">Optimization</p>
-                          <p className="text-2xl font-bold text-foreground">94%</p>
-                          <p className="text-xs text-muted-foreground">Efficiency Score</p>
+                          <p className="text-sm font-medium text-warning">
+                            Optimization
+                          </p>
+                          <p className="text-2xl font-bold text-foreground">
+                            94%
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Efficiency Score
+                          </p>
                         </div>
                       </div>
                     </div>
                     <div className="space-y-4">
-                      <h3 className="font-semibold text-lg text-foreground">Phase 3 Summary</h3>
+                      <h3 className="font-semibold text-lg text-foreground">
+                        Phase 3 Summary
+                      </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-pastel-green/10 rounded-lg border border-pastel-green/20">
-                          <p className="text-sm font-medium text-pastel-green">Market Expansion</p>
-                          <p className="text-2xl font-bold text-foreground">8</p>
-                          <p className="text-xs text-muted-foreground">Active Regions</p>
+                          <p className="text-sm font-medium text-pastel-green">
+                            Market Expansion
+                          </p>
+                          <p className="text-2xl font-bold text-foreground">
+                            8
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Active Regions
+                          </p>
                         </div>
                         <div className="p-4 bg-success/10 rounded-lg border border-success/20">
-                          <p className="text-sm font-medium text-success">Innovation Pipeline</p>
-                          <p className="text-2xl font-bold text-foreground">21</p>
-                          <p className="text-xs text-muted-foreground">New Features</p>
+                          <p className="text-sm font-medium text-success">
+                            Innovation Pipeline
+                          </p>
+                          <p className="text-2xl font-bold text-foreground">
+                            21
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            New Features
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -216,20 +358,33 @@ export default function Index() {
             <Card>
               <CardHeader>
                 <CardTitle>Data Fields Configuration</CardTitle>
-                <p className="text-sm text-muted-foreground">Select which data fields to monitor in your dashboard</p>
+                <p className="text-sm text-muted-foreground">
+                  Select which data fields to monitor in your dashboard
+                </p>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
-                  {["revenue", "users", "engagement", "conversion", "retention", "satisfaction", "performance", "growth"].map((field) => (
+                  {[
+                    "revenue",
+                    "users",
+                    "engagement",
+                    "conversion",
+                    "retention",
+                    "satisfaction",
+                    "performance",
+                    "growth",
+                  ].map((field) => (
                     <Button
                       key={field}
-                      variant={watchedFields.includes(field) ? "default" : "outline"}
+                      variant={
+                        watchedFields.includes(field) ? "default" : "outline"
+                      }
                       size="sm"
                       onClick={() => {
-                        setWatchedFields(prev => 
-                          prev.includes(field) 
-                            ? prev.filter(f => f !== field)
-                            : [...prev, field]
+                        setWatchedFields((prev) =>
+                          prev.includes(field)
+                            ? prev.filter((f) => f !== field)
+                            : [...prev, field],
                         );
                       }}
                       className="capitalize"
@@ -283,17 +438,26 @@ export default function Index() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {notifications.map((notification) => (
-                  <div key={notification.id} className="p-3 rounded-lg bg-muted/50 border border-border">
+                  <div
+                    key={notification.id}
+                    className="p-3 rounded-lg bg-muted/50 border border-border"
+                  >
                     <div className="flex items-start gap-2">
-                      <div className={cn(
-                        "w-2 h-2 rounded-full mt-2 flex-shrink-0",
-                        notification.type === "success" && "bg-success",
-                        notification.type === "info" && "bg-info",
-                        notification.type === "warning" && "bg-warning"
-                      )} />
+                      <div
+                        className={cn(
+                          "w-2 h-2 rounded-full mt-2 flex-shrink-0",
+                          notification.type === "success" && "bg-success",
+                          notification.type === "info" && "bg-info",
+                          notification.type === "warning" && "bg-warning",
+                        )}
+                      />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-foreground">{notification.message}</p>
-                        <p className="text-xs text-muted-foreground">{notification.time}</p>
+                        <p className="text-sm font-medium text-foreground">
+                          {notification.message}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {notification.time}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -310,15 +474,27 @@ export default function Index() {
                 <CardTitle>Quick Actions</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button className="w-full justify-start" variant="outline" size="sm">
+                <Button
+                  className="w-full justify-start"
+                  variant="outline"
+                  size="sm"
+                >
                   <TrendingUp className="w-4 h-4 mr-2" />
                   Generate Report
                 </Button>
-                <Button className="w-full justify-start" variant="outline" size="sm">
+                <Button
+                  className="w-full justify-start"
+                  variant="outline"
+                  size="sm"
+                >
                   <Users className="w-4 h-4 mr-2" />
                   Manage Team
                 </Button>
-                <Button className="w-full justify-start" variant="outline" size="sm">
+                <Button
+                  className="w-full justify-start"
+                  variant="outline"
+                  size="sm"
+                >
                   <Calendar className="w-4 h-4 mr-2" />
                   Schedule Review
                 </Button>
