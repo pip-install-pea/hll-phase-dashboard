@@ -62,9 +62,9 @@ const phaseData: Record<Phase, PhaseData> = {
 export default function Index() {
   const [activePhase, setActivePhase] = useState<Phase>("overview");
   const [watchedFields, setWatchedFields] = useState<string[]>([
-    "revenue",
-    "users",
-    "engagement",
+    "beneficiaries",
+    "distribution",
+    "awareness",
   ]);
 
   const notifications = [
