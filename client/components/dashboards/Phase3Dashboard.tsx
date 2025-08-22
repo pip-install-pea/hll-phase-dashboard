@@ -1,121 +1,74 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  LineChart,
-  Line,
-  AreaChart,
-  Area,
-  BarChart,
-  Bar,
-  PieChart,
-  Pie,
-  Cell,
-  ComposedChart,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  FunnelChart,
-  Funnel,
-  LabelList,
-} from "recharts";
-import { Rocket, Globe, Star, Trophy, Download, RefreshCw } from "lucide-react";
+import { 
+  LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
+  ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend
+} from 'recharts';
+import { ClipboardCheck, Star, TrendingUp, AlertTriangle, Download, RefreshCw } from "lucide-react";
 
-// Sample data for Phase 3 charts
-const growthData = [
-  { month: "Jan", revenue: 45000, users: 5200, regions: 3 },
-  { month: "Feb", revenue: 58000, users: 7800, regions: 4 },
-  { month: "Mar", revenue: 72000, users: 9500, regions: 5 },
-  { month: "Apr", revenue: 89000, users: 12300, regions: 6 },
-  { month: "May", revenue: 105000, users: 15600, regions: 7 },
-  { month: "Jun", revenue: 128000, users: 18900, regions: 8 },
+// Sample data for Phase 3 - Monitoring & Evaluation
+const feedbackCollectionData = [
+  { region: 'Bangalore Urban', target: 138000, collected: 95000, response_rate: 69 },
+  { region: 'Bangalore Rural', target: 84000, collected: 51000, response_rate: 61 },
+  { region: 'Mysore', target: 96000, collected: 74000, response_rate: 77 },
+  { region: 'Mandya', target: 54000, collected: 35000, response_rate: 65 },
+  { region: 'Hassan', target: 105000, collected: 82000, response_rate: 78 },
+  { region: 'Tumkur', target: 90000, collected: 68000, response_rate: 76 },
 ];
 
-const marketExpansionData = [
-  { region: "North America", users: 12500, revenue: 185000, growth: 23 },
-  { region: "Europe", users: 8900, revenue: 142000, growth: 18 },
-  { region: "Asia Pacific", users: 15600, revenue: 98000, growth: 45 },
-  { region: "Latin America", users: 4200, revenue: 56000, growth: 38 },
-  { region: "Middle East", users: 2800, revenue: 34000, growth: 52 },
-  { region: "Africa", users: 1900, revenue: 21000, growth: 67 },
+const satisfactionMetrics = [
+  { aspect: 'Product Quality', score: 4.2, benchmark: 4.0 },
+  { aspect: 'Training Effectiveness', score: 4.5, benchmark: 4.0 },
+  { aspect: 'Distribution Process', score: 3.8, benchmark: 3.5 },
+  { aspect: 'Support Staff Behavior', score: 4.3, benchmark: 4.0 },
+  { aspect: 'Overall Experience', score: 4.1, benchmark: 3.8 },
+  { aspect: 'Recommendation Likelihood', score: 4.4, benchmark: 4.0 },
 ];
 
-const competitiveData = [
-  {
-    metric: "Market Share",
-    us: 28,
-    competitor1: 32,
-    competitor2: 22,
-    competitor3: 18,
-  },
-  {
-    metric: "User Satisfaction",
-    us: 4.6,
-    competitor1: 4.2,
-    competitor2: 3.9,
-    competitor3: 4.1,
-  },
-  {
-    metric: "Feature Completeness",
-    us: 92,
-    competitor1: 88,
-    competitor2: 85,
-    competitor3: 79,
-  },
-  {
-    metric: "Pricing Competitiveness",
-    us: 78,
-    competitor1: 85,
-    competitor2: 72,
-    competitor3: 69,
-  },
+const usageAdoptionData = [
+  { month: 'Month 6', trial_users: 285000, regular_users: 124000, discontinued: 45000 },
+  { month: 'Month 7', trial_users: 312000, regular_users: 165000, discontinued: 52000 },
+  { month: 'Month 8', trial_users: 345000, regular_users: 210000, discontinued: 48000 },
+  { month: 'Month 9', trial_users: 378000, regular_users: 265000, discontinued: 43000 },
 ];
 
-const innovationData = [
-  { quarter: "Q1", features: 12, patents: 3, research: 15, adoption: 67 },
-  { quarter: "Q2", features: 18, patents: 5, research: 22, adoption: 72 },
-  { quarter: "Q3", features: 15, patents: 4, research: 18, adoption: 78 },
-  { quarter: "Q4", features: 21, patents: 7, research: 25, adoption: 84 },
+const impactAssessmentData = [
+  { indicator: 'Menstrual Hygiene Knowledge', baseline: 45, midline: 78, endline: 89 },
+  { indicator: 'Safe Practices Adoption', baseline: 38, midline: 72, endline: 85 },
+  { indicator: 'Workplace Attendance', baseline: 72, midline: 85, endline: 92 },
+  { indicator: 'Healthcare Utilization', baseline: 28, midline: 45, endline: 67 },
+  { indicator: 'Economic Impact', baseline: 100, midline: 115, endline: 128 },
 ];
 
-const sustainabilityData = [
-  { name: "Carbon Neutral", value: 95, color: "#10B981" },
-  { name: "Renewable Energy", value: 88, color: "#06B6D4" },
-  { name: "Waste Reduction", value: 76, color: "#8B5CF6" },
-  { name: "Water Conservation", value: 82, color: "#F59E0B" },
+const challengesIdentifiedData = [
+  { name: 'Initial Hesitation', percentage: 35, severity: 'Medium', resolved: 68 },
+  { name: 'Lack of Privacy', percentage: 28, severity: 'High', resolved: 45 },
+  { name: 'Cultural Barriers', percentage: 22, severity: 'High', resolved: 52 },
+  { name: 'Product Adaptation', percentage: 18, severity: 'Low', resolved: 78 },
+  { name: 'Follow-up Support', percentage: 15, severity: 'Medium', resolved: 85 },
 ];
 
-const partnershipData = [
-  {
-    partner: "Enterprise Partners",
-    deals: 45,
-    revenue: 2.8,
-    satisfaction: 4.5,
-  },
-  {
-    partner: "Technology Partners",
-    deals: 23,
-    revenue: 1.2,
-    satisfaction: 4.3,
-  },
-  { partner: "Channel Partners", deals: 67, revenue: 3.6, satisfaction: 4.1 },
-  {
-    partner: "Strategic Alliances",
-    deals: 12,
-    revenue: 5.2,
-    satisfaction: 4.8,
-  },
-  { partner: "Reseller Network", deals: 89, revenue: 2.1, satisfaction: 3.9 },
+const sustainabilityMetrics = [
+  { parameter: 'Long-term Usage Rate', target: 70, achieved: 74, variance: 4 },
+  { parameter: 'Peer Influence Score', target: 60, achieved: 68, variance: 8 },
+  { parameter: 'Health Improvement', target: 80, achieved: 82, variance: 2 },
+  { parameter: 'Economic Benefits', target: 65, achieved: 71, variance: 6 },
+  { parameter: 'Program Satisfaction', target: 75, achieved: 79, variance: 4 },
 ];
 
-const futureProjectionsData = [
-  { year: "2024", conservative: 180, realistic: 220, optimistic: 280 },
-  { year: "2025", conservative: 240, realistic: 320, optimistic: 420 },
-  { year: "2026", conservative: 310, realistic: 450, optimistic: 600 },
-  { year: "2027", conservative: 380, realistic: 580, optimistic: 780 },
+const costEffectivenessData = [
+  { category: 'Training Costs', budgeted: 15000000, actual: 13500000, beneficiaries: 920000, cost_per_beneficiary: 14.67 },
+  { category: 'Material Costs', budgeted: 45000000, actual: 42000000, beneficiaries: 920000, cost_per_beneficiary: 45.65 },
+  { category: 'Distribution Costs', budgeted: 12000000, actual: 11200000, beneficiaries: 920000, cost_per_beneficiary: 12.17 },
+  { category: 'Monitoring Costs', budgeted: 8000000, actual: 7800000, beneficiaries: 920000, cost_per_beneficiary: 8.48 },
+];
+
+const recommendationsData = [
+  { category: 'Program Design', priority: 'High', recommendations: 12, implemented: 8, in_progress: 3, pending: 1 },
+  { category: 'Training Methodology', priority: 'Medium', recommendations: 8, implemented: 6, in_progress: 2, pending: 0 },
+  { category: 'Distribution Strategy', priority: 'High', recommendations: 10, implemented: 5, in_progress: 4, pending: 1 },
+  { category: 'Monitoring System', priority: 'Low', recommendations: 6, implemented: 4, in_progress: 1, pending: 1 },
 ];
 
 export default function Phase3Dashboard() {
@@ -124,12 +77,8 @@ export default function Phase3Dashboard() {
       {/* Dashboard Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">
-            Phase 3: Growth & Innovation
-          </h2>
-          <p className="text-muted-foreground">
-            Market expansion and innovation leadership metrics
-          </p>
+          <h2 className="text-2xl font-bold text-foreground">Phase 3: Monitoring & Evaluation</h2>
+          <p className="text-muted-foreground">Impact assessment, feedback collection, and program sustainability analysis</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm">
@@ -138,151 +87,224 @@ export default function Phase3Dashboard() {
           </Button>
           <Button variant="outline" size="sm">
             <Download className="w-4 h-4 mr-2" />
-            Export
+            Export Report
           </Button>
         </div>
       </div>
 
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Chart 1: Growth Trajectory */}
+        {/* Chart 1: Feedback Collection Progress */}
         <Card className="col-span-1 lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Rocket className="w-5 h-5 text-primary" />
-              Growth Trajectory
-              <Badge variant="secondary">Accelerating</Badge>
+              <ClipboardCheck className="w-5 h-5 text-primary" />
+              Feedback Collection Progress
+              <Badge variant="secondary">70% Target Achievement</Badge>
             </CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <ComposedChart data={growthData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
-                <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" />
-                <YAxis
-                  yAxisId="right"
-                  orientation="right"
-                  stroke="hsl(var(--muted-foreground))"
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
-                />
-                <Legend />
-                <Area
-                  yAxisId="left"
-                  type="monotone"
-                  dataKey="revenue"
-                  fill="hsl(var(--primary))"
-                  fillOpacity={0.6}
-                  name="Revenue ($)"
-                />
-                <Bar
-                  yAxisId="right"
-                  dataKey="users"
-                  fill="hsl(var(--success))"
-                  name="New Users"
-                />
-                <Line
-                  yAxisId="right"
-                  type="monotone"
-                  dataKey="regions"
-                  stroke="hsl(var(--warning))"
-                  strokeWidth={3}
-                  name="Active Regions"
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-
-        {/* Chart 2: Market Expansion */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Globe className="w-5 h-5 text-success" />
-              Market Expansion
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={marketExpansionData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis
-                  dataKey="region"
-                  stroke="hsl(var(--muted-foreground))"
-                  tick={{ fontSize: 10 }}
-                  angle={-45}
-                  textAnchor="end"
-                  height={80}
-                />
+              <BarChart data={feedbackCollectionData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="region" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
                 <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
                 />
                 <Legend />
-                <Bar
-                  dataKey="growth"
-                  fill="hsl(var(--primary))"
-                  name="Growth %"
-                />
+                <Bar dataKey="target" fill="hsl(var(--muted))" name="Target Responses" />
+                <Bar dataKey="collected" fill="hsl(var(--primary))" name="Collected Responses" />
+                <Line dataKey="response_rate" stroke="hsl(var(--success))" name="Response Rate %" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        {/* Chart 3: Competitive Analysis */}
+        {/* Chart 2: Satisfaction Metrics Radar */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-warning" />
-              Competitive Position
+              <Star className="w-5 h-5 text-success" />
+              Satisfaction Metrics
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <RadarChart data={satisfactionMetrics}>
+                <PolarGrid stroke="hsl(var(--border))" />
+                <PolarAngleAxis dataKey="aspect" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} />
+                <PolarRadiusAxis 
+                  angle={90} 
+                  domain={[0, 5]} 
+                  tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                />
+                <Radar 
+                  name="Actual Score" 
+                  dataKey="score" 
+                  stroke="hsl(var(--primary))" 
+                  fill="hsl(var(--primary))" 
+                  fillOpacity={0.3}
+                  strokeWidth={2}
+                />
+                <Radar 
+                  name="Benchmark" 
+                  dataKey="benchmark" 
+                  stroke="hsl(var(--muted-foreground))" 
+                  fill="hsl(var(--muted))" 
+                  fillOpacity={0.1}
+                  strokeWidth={1}
+                  strokeDasharray="5 5"
+                />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
+                />
+                <Legend />
+              </RadarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 3: Usage Adoption Trends */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-info" />
+              Usage Adoption Trends
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <AreaChart data={usageAdoptionData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
+                />
+                <Legend />
+                <Area 
+                  type="monotone" 
+                  dataKey="trial_users" 
+                  stackId="1" 
+                  stroke="hsl(var(--warning))" 
+                  fill="hsl(var(--warning))" 
+                  fillOpacity={0.6}
+                  name="Trial Users"
+                />
+                <Area 
+                  type="monotone" 
+                  dataKey="regular_users" 
+                  stackId="2" 
+                  stroke="hsl(var(--success))" 
+                  fill="hsl(var(--success))" 
+                  fillOpacity={0.6}
+                  name="Regular Users"
+                />
+                <Area 
+                  type="monotone" 
+                  dataKey="discontinued" 
+                  stackId="3" 
+                  stroke="hsl(var(--destructive))" 
+                  fill="hsl(var(--destructive))" 
+                  fillOpacity={0.6}
+                  name="Discontinued"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 4: Impact Assessment */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Impact Assessment Results</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <LineChart data={impactAssessmentData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="indicator" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={100} />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }} 
+                />
+                <Legend />
+                <Line 
+                  type="monotone" 
+                  dataKey="baseline" 
+                  stroke="hsl(var(--muted-foreground))" 
+                  strokeWidth={2}
+                  strokeDasharray="5 5"
+                  name="Baseline"
+                />
+                <Line 
+                  type="monotone" 
+                  dataKey="midline" 
+                  stroke="hsl(var(--warning))" 
+                  strokeWidth={2}
+                  name="Midline"
+                />
+                <Line 
+                  type="monotone" 
+                  dataKey="endline" 
+                  stroke="hsl(var(--success))" 
+                  strokeWidth={3}
+                  name="Endline"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 5: Challenges Identified */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-warning" />
+              Challenges & Resolution
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {competitiveData.map((item) => (
-                <div key={item.metric} className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="font-medium">{item.metric}</span>
-                    <span className="text-muted-foreground">
-                      Our Score: {item.us}
-                    </span>
+              {challengesIdentifiedData.map((challenge) => (
+                <div key={challenge.name} className="p-3 bg-muted/30 rounded-lg">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="font-medium text-sm">{challenge.name}</span>
+                    <div className="flex items-center gap-2">
+                      <Badge 
+                        variant={challenge.severity === 'High' ? 'destructive' : 
+                               challenge.severity === 'Medium' ? 'secondary' : 'outline'}
+                      >
+                        {challenge.severity}
+                      </Badge>
+                      <span className="text-sm text-muted-foreground">{challenge.percentage}% affected</span>
+                    </div>
                   </div>
-                  <div className="flex gap-1">
-                    <div className="flex-1 bg-muted rounded-full h-2">
-                      <div
-                        className="bg-primary h-2 rounded-full transition-all duration-300"
-                        style={{
-                          width: `${(item.us / Math.max(item.us, item.competitor1, item.competitor2, item.competitor3)) * 100}%`,
-                        }}
-                      />
-                    </div>
-                    <div className="text-xs text-muted-foreground w-12 text-right">
-                      #
-                      {[
-                        item.us,
-                        item.competitor1,
-                        item.competitor2,
-                        item.competitor3,
-                      ]
-                        .sort((a, b) => b - a)
-                        .indexOf(item.us) + 1}
-                    </div>
+                  <div className="w-full bg-muted rounded-full h-2 mb-1">
+                    <div 
+                      className="bg-success h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${challenge.resolved}%` }}
+                    />
+                  </div>
+                  <div className="text-right text-xs text-muted-foreground">
+                    {challenge.resolved}% resolved
                   </div>
                 </div>
               ))}
@@ -290,134 +312,37 @@ export default function Phase3Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Chart 4: Innovation Pipeline */}
+        {/* Chart 6: Sustainability Metrics */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Star className="w-5 h-5 text-info" />
-              Innovation Pipeline
-            </CardTitle>
+            <CardTitle>Program Sustainability</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={250}>
-              <AreaChart data={innovationData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis
-                  dataKey="quarter"
-                  stroke="hsl(var(--muted-foreground))"
-                />
-                <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
-                />
-                <Legend />
-                <Area
-                  type="monotone"
-                  dataKey="features"
-                  stackId="1"
-                  stroke="hsl(var(--primary))"
-                  fill="hsl(var(--primary))"
-                  fillOpacity={0.6}
-                  name="New Features"
-                />
-                <Area
-                  type="monotone"
-                  dataKey="patents"
-                  stackId="2"
-                  stroke="hsl(var(--success))"
-                  fill="hsl(var(--success))"
-                  fillOpacity={0.6}
-                  name="Patent Applications"
-                />
-                <Area
-                  type="monotone"
-                  dataKey="research"
-                  stackId="3"
-                  stroke="hsl(var(--info))"
-                  fill="hsl(var(--info))"
-                  fillOpacity={0.6}
-                  name="Research Projects"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-
-        {/* Chart 5: Sustainability Metrics */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Sustainability Impact</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={250}>
-              <PieChart>
-                <Pie
-                  data={sustainabilityData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={40}
-                  outerRadius={80}
-                  paddingAngle={5}
-                  dataKey="value"
-                >
-                  {sustainabilityData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                  <LabelList
-                    dataKey="value"
-                    position="inside"
-                    style={{ fontSize: "12px", fill: "#fff" }}
-                  />
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                  }}
-                />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-
-        {/* Chart 6: Partnership Performance */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Partnership Ecosystem</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {partnershipData.map((partner) => (
-                <div
-                  key={partner.partner}
-                  className="p-3 bg-muted/30 rounded-lg"
-                >
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="font-medium text-sm">
-                      {partner.partner}
-                    </span>
-                    <Badge variant="outline" className="text-xs">
-                      {partner.satisfaction}/5.0 ⭐
-                    </Badge>
+            <div className="space-y-4">
+              {sustainabilityMetrics.map((metric) => (
+                <div key={metric.parameter} className="p-3 bg-muted/30 rounded-lg">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="font-medium text-sm">{metric.parameter}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm">Target: {metric.target}%</span>
+                      <Badge 
+                        variant={metric.variance >= 0 ? 'default' : 'destructive'}
+                        className={metric.variance >= 0 ? 'bg-success/10 text-success' : ''}
+                      >
+                        {metric.variance >= 0 ? '+' : ''}{metric.variance}%
+                      </Badge>
+                    </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-4 text-xs">
-                    <div>
-                      <span className="text-muted-foreground">Deals: </span>
-                      <span className="font-medium">{partner.deals}</span>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Revenue: </span>
-                      <span className="font-medium">${partner.revenue}M</span>
-                    </div>
+                  <div className="w-full bg-muted rounded-full h-2 mb-1">
+                    <div 
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        metric.achieved >= metric.target ? 'bg-success' : 'bg-warning'
+                      }`}
+                      style={{ width: `${Math.min((metric.achieved / 100) * 100, 100)}%` }}
+                    />
+                  </div>
+                  <div className="text-right text-sm text-muted-foreground">
+                    Achieved: {metric.achieved}%
                   </div>
                 </div>
               ))}
@@ -425,57 +350,84 @@ export default function Phase3Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Chart 7: Future Projections */}
+        {/* Chart 7: Cost Effectiveness Analysis */}
         <Card className="col-span-1 lg:col-span-2">
           <CardHeader>
-            <CardTitle>Future Growth Projections</CardTitle>
+            <CardTitle>Cost Effectiveness Analysis</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
-              <AreaChart data={futureProjectionsData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border))"
-                />
-                <XAxis dataKey="year" stroke="hsl(var(--muted-foreground))" />
-                <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
+              <BarChart data={costEffectivenessData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="category" stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--card))', 
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
                   }}
+                  formatter={(value, name) => [
+                    name.includes('cost_per') ? `₹${value}` : `₹${value.toLocaleString()}`,
+                    name === 'budgeted' ? 'Budgeted' : 
+                    name === 'actual' ? 'Actual' : 'Cost per Beneficiary'
+                  ]}
                 />
                 <Legend />
-                <Area
-                  type="monotone"
-                  dataKey="conservative"
-                  stackId="1"
-                  stroke="hsl(var(--muted-foreground))"
-                  fill="hsl(var(--muted))"
-                  fillOpacity={0.6}
-                  name="Conservative ($M)"
-                />
-                <Area
-                  type="monotone"
-                  dataKey="realistic"
-                  stackId="2"
-                  stroke="hsl(var(--primary))"
-                  fill="hsl(var(--primary))"
-                  fillOpacity={0.6}
-                  name="Realistic ($M)"
-                />
-                <Area
-                  type="monotone"
-                  dataKey="optimistic"
-                  stackId="3"
-                  stroke="hsl(var(--success))"
-                  fill="hsl(var(--success))"
-                  fillOpacity={0.6}
-                  name="Optimistic ($M)"
-                />
-              </AreaChart>
+                <Bar yAxisId="left" dataKey="budgeted" fill="hsl(var(--muted))" name="Budgeted Amount" />
+                <Bar yAxisId="left" dataKey="actual" fill="hsl(var(--primary))" name="Actual Spent" />
+                <Line yAxisId="right" dataKey="cost_per_beneficiary" stroke="hsl(var(--warning))" name="Cost per Beneficiary" />
+              </BarChart>
             </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 8: Recommendations Implementation */}
+        <Card className="col-span-1 lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Recommendations Implementation Status</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {recommendationsData.map((rec) => (
+                <div key={rec.category} className="p-4 bg-muted/30 rounded-lg">
+                  <div className="flex justify-between items-center mb-3">
+                    <h4 className="font-medium text-sm">{rec.category}</h4>
+                    <Badge 
+                      variant={rec.priority === 'High' ? 'destructive' : 
+                             rec.priority === 'Medium' ? 'secondary' : 'outline'}
+                    >
+                      {rec.priority}
+                    </Badge>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-xs">
+                      <span>Total Recommendations:</span>
+                      <span className="font-medium">{rec.recommendations}</span>
+                    </div>
+                    <div className="flex justify-between text-xs text-success">
+                      <span>Implemented:</span>
+                      <span className="font-medium">{rec.implemented}</span>
+                    </div>
+                    <div className="flex justify-between text-xs text-warning">
+                      <span>In Progress:</span>
+                      <span className="font-medium">{rec.in_progress}</span>
+                    </div>
+                    <div className="flex justify-between text-xs text-muted-foreground">
+                      <span>Pending:</span>
+                      <span className="font-medium">{rec.pending}</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 w-full bg-muted rounded-full h-2">
+                    <div 
+                      className="bg-success h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${(rec.implemented / rec.recommendations) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </CardContent>
         </Card>
       </div>
