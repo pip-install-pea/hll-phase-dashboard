@@ -70,20 +70,20 @@ export default function Index() {
   const notifications = [
     {
       id: 1,
-      message: "Phase 2 milestone achieved",
-      time: "2 hours ago",
+      message: "Project Kick-off completed successfully",
+      time: "3 days ago",
       type: "success",
     },
     {
       id: 2,
-      message: "Baseline survey response rate: 78%",
-      time: "4 hours ago",
+      message: "Baseline survey in progress across divisions",
+      time: "1 day ago",
       type: "info",
     },
     {
       id: 3,
-      message: "Review required for Phase 3 planning",
-      time: "1 day ago",
+      message: "IEC material development pending approval",
+      time: "6 hours ago",
       type: "warning",
     },
   ];
