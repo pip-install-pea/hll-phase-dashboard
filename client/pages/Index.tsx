@@ -260,87 +260,87 @@ export default function Index() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="space-y-4">
                       <h3 className="font-semibold text-lg text-foreground">
-                        Phase 1 Summary
+                        Planning & Preparation
                       </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-success/10 rounded-lg border border-success/20">
                           <p className="text-sm font-medium text-success">
-                            Foundation Complete
+                            Project Kick-off
                           </p>
                           <p className="text-2xl font-bold text-foreground">
-                            18.9K
+                            100%
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Active Users
+                            Completed
                           </p>
                         </div>
                         <div className="p-4 bg-primary/10 rounded-lg border border-primary/20">
                           <p className="text-sm font-medium text-primary">
-                            Revenue Growth
+                            Baseline Survey
                           </p>
                           <p className="text-2xl font-bold text-foreground">
-                            $41.2K
+                            65%
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Monthly Revenue
+                            Divisions Covered
                           </p>
                         </div>
                       </div>
                     </div>
                     <div className="space-y-4">
                       <h3 className="font-semibold text-lg text-foreground">
-                        Phase 2 Summary
+                        Implementation & Distribution
                       </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-info/10 rounded-lg border border-info/20">
                           <p className="text-sm font-medium text-info">
-                            Scaling Progress
+                            Mobile Vans Ready
                           </p>
                           <p className="text-2xl font-bold text-foreground">
-                            97%
+                            12
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            System Capacity
+                            Units Deployed
                           </p>
                         </div>
                         <div className="p-4 bg-warning/10 rounded-lg border border-warning/20">
                           <p className="text-sm font-medium text-warning">
-                            Optimization
+                            Cups Procured
                           </p>
                           <p className="text-2xl font-bold text-foreground">
-                            94%
+                            0%
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Efficiency Score
+                            Target: 15.8L Units
                           </p>
                         </div>
                       </div>
                     </div>
                     <div className="space-y-4">
                       <h3 className="font-semibold text-lg text-foreground">
-                        Phase 3 Summary
+                        Monitoring & Evaluation
                       </h3>
                       <div className="space-y-3">
                         <div className="p-4 bg-pastel-green/10 rounded-lg border border-pastel-green/20">
                           <p className="text-sm font-medium text-pastel-green">
-                            Market Expansion
+                            Feedback Collection
                           </p>
                           <p className="text-2xl font-bold text-foreground">
-                            8
+                            0%
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Active Regions
+                            Target: 75% of Beneficiaries
                           </p>
                         </div>
                         <div className="p-4 bg-success/10 rounded-lg border border-success/20">
                           <p className="text-sm font-medium text-success">
-                            Innovation Pipeline
+                            Impact Assessment
                           </p>
                           <p className="text-2xl font-bold text-foreground">
-                            21
+                            Pending
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            New Features
+                            Final Report
                           </p>
                         </div>
                       </div>
