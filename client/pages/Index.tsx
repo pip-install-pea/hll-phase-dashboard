@@ -1,61 +1,288 @@
-import { DemoResponse } from "@shared/api";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { Bell, Settings, TrendingUp, Users, BarChart3, PieChart, Activity, Calendar } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type Phase = "overview" | "phase1" | "phase2" | "phase3";
+
+interface PhaseData {
+  name: string;
+  progress: number;
+  status: "active" | "completed" | "pending";
+  startDate: string;
+  endDate: string;
+}
+
+const phaseData: Record<Phase, PhaseData> = {
+  overview: { name: "Overview", progress: 65, status: "active", startDate: "", endDate: "" },
+  phase1: { name: "Phase 1", progress: 85, status: "completed", startDate: "Jan 15", endDate: "Mar 15" },
+  phase2: { name: "Phase 2", progress: 60, status: "active", startDate: "Mar 16", endDate: "Jun 15" },
+  phase3: { name: "Phase 3", progress: 25, status: "pending", startDate: "Jun 16", endDate: "Sep 15" },
+};
 
 export default function Index() {
-  const [exampleFromServer, setExampleFromServer] = useState("");
-  // Fetch users on component mount
-  useEffect(() => {
-    fetchDemo();
-  }, []);
+  const [activePhase, setActivePhase] = useState<Phase>("overview");
+  const [watchedFields, setWatchedFields] = useState<string[]>(["revenue", "users", "engagement"]);
 
-  // Example of how to fetch data from the server (if needed)
-  const fetchDemo = async () => {
-    try {
-      const response = await fetch("/api/demo");
-      const data = (await response.json()) as DemoResponse;
-      setExampleFromServer(data.message);
-    } catch (error) {
-      console.error("Error fetching hello:", error);
-    }
-  };
+  const notifications = [
+    { id: 1, message: "Phase 2 milestone achieved", time: "2 hours ago", type: "success" },
+    { id: 2, message: "Baseline survey response rate: 78%", time: "4 hours ago", type: "info" },
+    { id: 3, message: "Review required for Phase 3 planning", time: "1 day ago", type: "warning" },
+  ];
+
+  const analyticsCards = [
+    { title: "Total Users", value: "12,453", change: "+12%", icon: Users, color: "text-pastel-green" },
+    { title: "Engagement Rate", value: "78.2%", change: "+5.4%", icon: TrendingUp, color: "text-success" },
+    { title: "Survey Completion", value: "89.1%", change: "+2.1%", icon: BarChart3, color: "text-info" },
+    { title: "Phase Progress", value: "65%", change: "+8%", icon: Activity, color: "text-pastel-green-dark" },
+  ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
-      <div className="text-center">
-        {/* TODO: FUSION_GENERATION_APP_PLACEHOLDER replace everything here with the actual app! */}
-        <h1 className="text-2xl font-semibold text-slate-800 flex items-center justify-center gap-3">
-          <svg
-            className="animate-spin h-8 w-8 text-slate-400"
-            viewBox="0 0 50 50"
-          >
-            <circle
-              className="opacity-30"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-            />
-            <circle
-              className="text-slate-600"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-              strokeDasharray="100"
-              strokeDashoffset="75"
-            />
-          </svg>
-          Generating your app...
-        </h1>
-        <p className="mt-4 text-slate-600 max-w-md">
-          Watch the chat on the left for updates that might need your attention
-          to finish generating
-        </p>
-        <p className="mt-4 hidden max-w-md">{exampleFromServer}</p>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="bg-card border-b border-border">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-foreground">Project Dashboard</h1>
+              <p className="text-muted-foreground">Monitor and manage your three-phase project</p>
+            </div>
+            <div className="flex items-center gap-4">
+              <Button variant="outline" size="sm">
+                <Settings className="w-4 h-4 mr-2" />
+                Settings
+              </Button>
+              <div className="relative">
+                <Button variant="outline" size="sm">
+                  <Bell className="w-4 h-4" />
+                </Button>
+                <Badge className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground px-1 py-0 text-xs">
+                  3
+                </Badge>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="container mx-auto px-6 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Main Dashboard Area */}
+          <div className="lg:col-span-3 space-y-6">
+            {/* Phase Navigation */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <PieChart className="w-5 h-5 text-primary" />
+                  Project Phases
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  {(Object.keys(phaseData) as Phase[]).map((phase) => (
+                    <div key={phase} className="flex-1">
+                      <Button
+                        variant={activePhase === phase ? "default" : "outline"}
+                        className={cn(
+                          "w-full mb-3 justify-start",
+                          activePhase === phase && "bg-primary text-primary-foreground"
+                        )}
+                        onClick={() => setActivePhase(phase)}
+                      >
+                        <span className="flex items-center gap-2">
+                          {phaseData[phase].name}
+                          <Badge 
+                            variant={phaseData[phase].status === "completed" ? "default" : 
+                                   phaseData[phase].status === "active" ? "secondary" : "outline"}
+                            className="ml-auto"
+                          >
+                            {phaseData[phase].status}
+                          </Badge>
+                        </span>
+                      </Button>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted-foreground">Progress</span>
+                          <span className="font-medium">{phaseData[phase].progress}%</span>
+                        </div>
+                        <Progress value={phaseData[phase].progress} className="h-2" />
+                        {phase !== "overview" && (
+                          <div className="text-xs text-muted-foreground">
+                            {phaseData[phase].startDate} - {phaseData[phase].endDate}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Analytics Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {analyticsCards.map((card, index) => (
+                <Card key={index} className="hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-muted-foreground">{card.title}</p>
+                        <p className="text-2xl font-bold text-foreground">{card.value}</p>
+                        <p className={cn("text-sm font-medium", card.color)}>{card.change}</p>
+                      </div>
+                      <card.icon className={cn("w-8 h-8", card.color)} />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Dashboard Content Area */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <BarChart3 className="w-5 h-5 text-primary" />
+                  {phaseData[activePhase].name} Dashboard
+                </CardTitle>
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="outline">Interactive Charts</Badge>
+                  <Badge variant="outline">Real-time Data</Badge>
+                  <Badge variant="outline">6+ Visualizations</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 min-h-[400px]">
+                  {Array.from({ length: 6 }, (_, i) => (
+                    <Card key={i} className="bg-muted/20 border-dashed border-2 border-muted-foreground/20">
+                      <CardContent className="p-6 flex items-center justify-center">
+                        <div className="text-center">
+                          <BarChart3 className="w-12 h-12 text-muted-foreground mx-auto mb-2" />
+                          <p className="text-sm text-muted-foreground">Chart {i + 1}</p>
+                          <p className="text-xs text-muted-foreground">Interactive visualization</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Field Configurator */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Data Fields Configuration</CardTitle>
+                <p className="text-sm text-muted-foreground">Select which data fields to monitor in your dashboard</p>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-2">
+                  {["revenue", "users", "engagement", "conversion", "retention", "satisfaction", "performance", "growth"].map((field) => (
+                    <Button
+                      key={field}
+                      variant={watchedFields.includes(field) ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => {
+                        setWatchedFields(prev => 
+                          prev.includes(field) 
+                            ? prev.filter(f => f !== field)
+                            : [...prev, field]
+                        );
+                      }}
+                      className="capitalize"
+                    >
+                      {field}
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Right Panel */}
+          <div className="space-y-6">
+            {/* Baseline Survey */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-primary" />
+                  Baseline Survey
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span>Response Rate</span>
+                    <span className="font-medium">78%</span>
+                  </div>
+                  <Progress value={78} className="h-2" />
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span>Completion Rate</span>
+                    <span className="font-medium">89%</span>
+                  </div>
+                  <Progress value={89} className="h-2" />
+                </div>
+                <Button className="w-full" size="sm">
+                  View Survey Results
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Notifications */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Bell className="w-5 h-5 text-primary" />
+                  Notifications
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {notifications.map((notification) => (
+                  <div key={notification.id} className="p-3 rounded-lg bg-muted/50 border border-border">
+                    <div className="flex items-start gap-2">
+                      <div className={cn(
+                        "w-2 h-2 rounded-full mt-2 flex-shrink-0",
+                        notification.type === "success" && "bg-success",
+                        notification.type === "info" && "bg-info",
+                        notification.type === "warning" && "bg-warning"
+                      )} />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-foreground">{notification.message}</p>
+                        <p className="text-xs text-muted-foreground">{notification.time}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                <Button variant="outline" className="w-full" size="sm">
+                  View All Notifications
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Actions</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button className="w-full justify-start" variant="outline" size="sm">
+                  <TrendingUp className="w-4 h-4 mr-2" />
+                  Generate Report
+                </Button>
+                <Button className="w-full justify-start" variant="outline" size="sm">
+                  <Users className="w-4 h-4 mr-2" />
+                  Manage Team
+                </Button>
+                <Button className="w-full justify-start" variant="outline" size="sm">
+                  <Calendar className="w-4 h-4 mr-2" />
+                  Schedule Review
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
