@@ -127,10 +127,10 @@ export default function Index() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-foreground">
-                Project Dashboard
+                Menstrual Cup Awareness & Distribution
               </h1>
               <p className="text-muted-foreground">
-                Monitor and manage your three-phase project
+                Empowering 9.2 Lakh Female Construction Workers | HLL Lifecare Limited
               </p>
             </div>
             <div className="flex items-center gap-4">
