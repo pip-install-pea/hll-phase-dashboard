@@ -410,20 +410,20 @@ export default function Index() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span>Response Rate</span>
-                    <span className="font-medium">78%</span>
+                    <span>Divisions Coverage</span>
+                    <span className="font-medium">65%</span>
                   </div>
-                  <Progress value={78} className="h-2" />
+                  <Progress value={65} className="h-2" />
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span>Completion Rate</span>
-                    <span className="font-medium">89%</span>
+                    <span>Target: 100% Divisions</span>
+                    <span className="font-medium">Ongoing</span>
                   </div>
-                  <Progress value={89} className="h-2" />
+                  <Progress value={65} className="h-2" />
                 </div>
                 <Button className="w-full" size="sm">
-                  View Survey Results
+                  View Survey Progress
                 </Button>
               </CardContent>
             </Card>
