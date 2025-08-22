@@ -365,14 +365,14 @@ export default function Index() {
               <CardContent>
                 <div className="flex flex-wrap gap-2">
                   {[
-                    "revenue",
-                    "users",
-                    "engagement",
-                    "conversion",
-                    "retention",
-                    "satisfaction",
-                    "performance",
-                    "growth",
+                    "beneficiaries",
+                    "distribution",
+                    "awareness",
+                    "procurement",
+                    "training",
+                    "feedback",
+                    "vans-deployment",
+                    "survey-completion",
                   ].map((field) => (
                     <Button
                       key={field}
