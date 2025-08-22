@@ -60,8 +60,22 @@ const phaseData: Record<Phase, PhaseData> = {
   },
 };
 
+const districts = [
+  "All Districts",
+  "Bangalore Urban",
+  "Bangalore Rural",
+  "Mysore",
+  "Mandya",
+  "Hassan",
+  "Tumkur",
+  "Hubli",
+  "Mangalore",
+  "Belgaum"
+];
+
 export default function Index() {
   const [activePhase, setActivePhase] = useState<Phase>("overview");
+  const [selectedDistrict, setSelectedDistrict] = useState<string>("All Districts");
   const [watchedFields, setWatchedFields] = useState<string[]>([
     "beneficiaries",
     "distribution",
