@@ -313,6 +313,17 @@ export default function Index() {
                             Divisions Covered
                           </p>
                         </div>
+                        <div className="p-4 bg-info/10 rounded-lg border border-info/20">
+                          <p className="text-sm font-medium text-info">
+                            IEC Materials
+                          </p>
+                          <p className="text-2xl font-bold text-foreground">
+                            27,520
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Total Developed
+                          </p>
+                        </div>
                       </div>
                     </div>
                     <div className="space-y-4">
