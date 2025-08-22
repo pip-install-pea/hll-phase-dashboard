@@ -5,6 +5,9 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Bell, Settings, TrendingUp, Users, BarChart3, PieChart, Activity, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Phase1Dashboard from "@/components/dashboards/Phase1Dashboard";
+import Phase2Dashboard from "@/components/dashboards/Phase2Dashboard";
+import Phase3Dashboard from "@/components/dashboards/Phase3Dashboard";
 
 type Phase = "overview" | "phase1" | "phase2" | "phase3";
 
