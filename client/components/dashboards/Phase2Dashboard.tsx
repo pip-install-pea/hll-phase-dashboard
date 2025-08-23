@@ -146,6 +146,28 @@ const qualityAssuranceData = [
   },
 ];
 
+const procurementStatusBeneficiariesData = [
+  { stage: 'Ordered', beneficiaries: 920000, percentage: 100, status: 'completed' },
+  { stage: 'Received', beneficiaries: 800000, percentage: 87, status: 'completed' },
+  { stage: 'Quality Checked', beneficiaries: 750000, percentage: 81.5, status: 'completed' },
+  { stage: 'Ready for Distribution', beneficiaries: 610000, percentage: 66.3, status: 'in_progress' },
+  { stage: 'Distributed', beneficiaries: 465000, percentage: 50.5, status: 'in_progress' },
+  { stage: 'Feedback Collected', beneficiaries: 285000, percentage: 31, status: 'pending' },
+];
+
+const beneficiariesCupsPerDistrictData = [
+  { district: 'Bangalore Urban', cups_received: 95000, target: 138000, percentage: 68.8, population: 138000 },
+  { district: 'Bangalore Rural', cups_received: 51000, target: 84000, percentage: 60.7, population: 84000 },
+  { district: 'Mysore', cups_received: 74000, target: 96000, percentage: 77.1, population: 96000 },
+  { district: 'Mandya', cups_received: 35000, target: 54000, percentage: 64.8, population: 54000 },
+  { district: 'Hassan', cups_received: 82000, target: 105000, percentage: 78.1, population: 105000 },
+  { district: 'Tumkur', cups_received: 68000, target: 90000, percentage: 75.6, population: 90000 },
+  { district: 'Hubli', cups_received: 45000, target: 72000, percentage: 62.5, population: 72000 },
+  { district: 'Mangalore', cups_received: 38000, target: 65000, percentage: 58.5, population: 65000 },
+  { district: 'Belgaum', cups_received: 42000, target: 68000, percentage: 61.8, population: 68000 },
+  { district: 'Others', cups_received: 80000, target: 148000, percentage: 54.1, population: 148000 },
+];
+
 export default function Phase2Dashboard() {
   return (
     <div className="space-y-6">
