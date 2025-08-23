@@ -169,6 +169,28 @@ const budgetUtilizationData = [
 ];
 
 export default function Phase1Dashboard() {
+  // Chart customization states
+  const [surveyXAxis, setSurveyXAxis] = useState("division");
+  const [surveyYAxis, setSurveyYAxis] = useState("completed");
+
+  const [mappingXAxis, setMappingXAxis] = useState("region");
+  const [mappingYAxis, setMappingYAxis] = useState("registered");
+
+  // Available axis options for different charts
+  const surveyAxisOptions = [
+    { value: "division", label: "Division" },
+    { value: "completed", label: "Completed %" },
+    { value: "pending", label: "Pending %" },
+    { value: "target", label: "Target" }
+  ];
+
+  const mappingAxisOptions = [
+    { value: "region", label: "Region" },
+    { value: "identified", label: "Identified" },
+    { value: "verified", label: "Verified" },
+    { value: "registered", label: "Registered" }
+  ];
+
   return (
     <div className="space-y-6">
       {/* Dashboard Header */}
