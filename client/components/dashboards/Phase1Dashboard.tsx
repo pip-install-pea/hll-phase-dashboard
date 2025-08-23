@@ -446,7 +446,7 @@ export default function Phase1Dashboard() {
                   strokeDasharray="3 3"
                   stroke="hsl(var(--border))"
                 />
-                <XAxis dataKey="region" stroke="hsl(var(--muted-foreground))" />
+                <XAxis dataKey={mappingXAxis} stroke="hsl(var(--muted-foreground))" />
                 <YAxis stroke="hsl(var(--muted-foreground))" />
                 <Tooltip
                   contentStyle={{
