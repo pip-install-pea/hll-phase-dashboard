@@ -1,7 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useState } from "react";
 import {
   LineChart,
@@ -181,14 +187,14 @@ export default function Phase1Dashboard() {
     { value: "division", label: "Division" },
     { value: "completed", label: "Completed %" },
     { value: "pending", label: "Pending %" },
-    { value: "target", label: "Target" }
+    { value: "target", label: "Target" },
   ];
 
   const mappingAxisOptions = [
     { value: "region", label: "Region" },
     { value: "identified", label: "Identified" },
     { value: "verified", label: "Verified" },
-    { value: "registered", label: "Registered" }
+    { value: "registered", label: "Registered" },
   ];
 
   return (
@@ -233,7 +239,7 @@ export default function Phase1Dashboard() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {surveyAxisOptions.map(option => (
+                    {surveyAxisOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
                         {option.label}
                       </SelectItem>
@@ -248,7 +254,7 @@ export default function Phase1Dashboard() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {surveyAxisOptions.map(option => (
+                    {surveyAxisOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
                         {option.label}
                       </SelectItem>
@@ -284,7 +290,10 @@ export default function Phase1Dashboard() {
                 <Bar
                   dataKey={surveyYAxis}
                   fill="hsl(var(--primary))"
-                  name={surveyAxisOptions.find(opt => opt.value === surveyYAxis)?.label || "Value"}
+                  name={
+                    surveyAxisOptions.find((opt) => opt.value === surveyYAxis)
+                      ?.label || "Value"
+                  }
                 />
                 {surveyYAxis !== "pending" && (
                   <Bar
@@ -414,7 +423,7 @@ export default function Phase1Dashboard() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {mappingAxisOptions.map(option => (
+                    {mappingAxisOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
                         {option.label}
                       </SelectItem>
@@ -429,7 +438,7 @@ export default function Phase1Dashboard() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {mappingAxisOptions.map(option => (
+                    {mappingAxisOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
                         {option.label}
                       </SelectItem>
@@ -446,7 +455,10 @@ export default function Phase1Dashboard() {
                   strokeDasharray="3 3"
                   stroke="hsl(var(--border))"
                 />
-                <XAxis dataKey={mappingXAxis} stroke="hsl(var(--muted-foreground))" />
+                <XAxis
+                  dataKey={mappingXAxis}
+                  stroke="hsl(var(--muted-foreground))"
+                />
                 <YAxis stroke="hsl(var(--muted-foreground))" />
                 <Tooltip
                   contentStyle={{
@@ -463,7 +475,10 @@ export default function Phase1Dashboard() {
                   stroke="hsl(var(--primary))"
                   fill="hsl(var(--primary))"
                   fillOpacity={0.6}
-                  name={mappingAxisOptions.find(opt => opt.value === mappingYAxis)?.label || "Value"}
+                  name={
+                    mappingAxisOptions.find((opt) => opt.value === mappingYAxis)
+                      ?.label || "Value"
+                  }
                 />
                 <Area
                   type="monotone"
