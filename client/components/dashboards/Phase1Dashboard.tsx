@@ -406,6 +406,38 @@ export default function Phase1Dashboard() {
         <Card>
           <CardHeader>
             <CardTitle>Beneficiary Mapping Progress</CardTitle>
+            <div className="flex gap-4 mt-2">
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">X-Axis:</span>
+                <Select value={mappingXAxis} onValueChange={setMappingXAxis}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {mappingAxisOptions.map(option => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">Y-Axis:</span>
+                <Select value={mappingYAxis} onValueChange={setMappingYAxis}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {mappingAxisOptions.map(option => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
