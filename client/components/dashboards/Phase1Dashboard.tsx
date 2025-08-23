@@ -282,15 +282,17 @@ export default function Phase1Dashboard() {
                 />
                 <Legend />
                 <Bar
-                  dataKey="completed"
+                  dataKey={surveyYAxis}
                   fill="hsl(var(--primary))"
-                  name="Completed %"
+                  name={surveyAxisOptions.find(opt => opt.value === surveyYAxis)?.label || "Value"}
                 />
-                <Bar
-                  dataKey="pending"
-                  fill="hsl(var(--muted))"
-                  name="Pending %"
-                />
+                {surveyYAxis !== "pending" && (
+                  <Bar
+                    dataKey="pending"
+                    fill="hsl(var(--muted))"
+                    name="Pending %"
+                  />
+                )}
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
