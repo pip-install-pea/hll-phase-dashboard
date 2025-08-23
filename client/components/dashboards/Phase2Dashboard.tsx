@@ -556,6 +556,77 @@ export default function Phase2Dashboard() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Chart 8: Procurement Status for Beneficiaries */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Package className="w-5 h-5 text-primary" />
+              Procurement Status - Beneficiaries
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={procurementStatusBeneficiariesData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="stage" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: 'hsl(var(--card))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }}
+                  formatter={(value, name) => [
+                    `${value.toLocaleString()} (${procurementStatusBeneficiariesData.find(d => d.beneficiaries === value)?.percentage}%)`,
+                    'Beneficiaries'
+                  ]}
+                />
+                <Bar dataKey="beneficiaries" fill="hsl(var(--primary))" name="Beneficiaries" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 9: Beneficiaries Received Cups Per District */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-success" />
+              Cups Received by District
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={beneficiariesCupsPerDistrictData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis
+                  dataKey="district"
+                  stroke="hsl(var(--muted-foreground))"
+                  angle={-45}
+                  textAnchor="end"
+                  height={80}
+                  tick={{ fontSize: 10 }}
+                />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: 'hsl(var(--card))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '8px'
+                  }}
+                  formatter={(value, name) => [
+                    value.toLocaleString(),
+                    name === 'cups_received' ? 'Cups Received' : 'Target'
+                  ]}
+                />
+                <Legend />
+                <Bar dataKey="cups_received" fill="hsl(var(--success))" name="Cups Received" />
+                <Bar dataKey="target" fill="hsl(var(--muted))" name="Target" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
