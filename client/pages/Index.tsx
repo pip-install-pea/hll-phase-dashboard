@@ -471,9 +471,14 @@ export default function Index() {
                   </div>
                   <Progress value={65} className="h-2" />
                 </div>
-                <Button className="w-full" size="sm">
-                  View Survey Progress
-                </Button>
+                <div className="space-y-2">
+                  <Button className="w-full" size="sm">
+                    View Survey Progress
+                  </Button>
+                  <Button variant="outline" className="w-full" size="sm">
+                    Fill Survey Form
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
