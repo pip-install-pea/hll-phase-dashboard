@@ -266,7 +266,7 @@ export default function Phase1Dashboard() {
                   stroke="hsl(var(--border))"
                 />
                 <XAxis
-                  dataKey="division"
+                  dataKey={surveyXAxis}
                   stroke="hsl(var(--muted-foreground))"
                   angle={-45}
                   textAnchor="end"
