@@ -458,12 +458,12 @@ export default function Phase1Dashboard() {
                 <Legend />
                 <Area
                   type="monotone"
-                  dataKey="identified"
+                  dataKey={mappingYAxis}
                   stackId="1"
-                  stroke="hsl(var(--muted-foreground))"
-                  fill="hsl(var(--muted))"
+                  stroke="hsl(var(--primary))"
+                  fill="hsl(var(--primary))"
                   fillOpacity={0.6}
-                  name="Identified"
+                  name={mappingAxisOptions.find(opt => opt.value === mappingYAxis)?.label || "Value"}
                 />
                 <Area
                   type="monotone"
