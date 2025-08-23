@@ -225,6 +225,38 @@ export default function Phase1Dashboard() {
               Baseline Survey Progress by Division
               <Badge variant="secondary">65% Complete</Badge>
             </CardTitle>
+            <div className="flex gap-4 mt-2">
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">X-Axis:</span>
+                <Select value={surveyXAxis} onValueChange={setSurveyXAxis}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {surveyAxisOptions.map(option => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">Y-Axis:</span>
+                <Select value={surveyYAxis} onValueChange={setSurveyYAxis}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {surveyAxisOptions.map(option => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
