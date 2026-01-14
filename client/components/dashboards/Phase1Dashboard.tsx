@@ -33,6 +33,7 @@ import {
   CheckCircle,
   Download,
   RefreshCw,
+  Activity,
 } from "lucide-react";
 
 // Sample data for Phase 1 - Planning & Preparation
@@ -172,6 +173,47 @@ const budgetUtilizationData = [
     utilized: 600000,
     percentage: 60,
   },
+];
+
+// New data for enhanced visualizations
+const iecMaterialDistributionPieData = [
+  { name: "Posters", value: 5000, color: "#10B981" },
+  { name: "Brochures", value: 7500, color: "#06B6D4" },
+  { name: "Videos", value: 7, color: "#8B5CF6" },
+  { name: "Audio Clips", value: 2, color: "#F59E0B" },
+  { name: "Banners", value: 500, color: "#EF4444" },
+];
+
+const progressTimelineData = [
+  { week: "Week 1", planning: 15, survey: 0, iec: 0, training: 0 },
+  { week: "Week 2", planning: 35, survey: 10, iec: 5, training: 0 },
+  { week: "Week 3", planning: 60, survey: 25, iec: 15, training: 5 },
+  { week: "Week 4", planning: 85, survey: 45, iec: 35, training: 15 },
+  { week: "Week 5", planning: 100, survey: 60, iec: 55, training: 25 },
+  { week: "Week 6", planning: 100, survey: 65, iec: 68, training: 35 },
+];
+
+const resourceAllocationData = [
+  { month: "Month 1", personnel: 45, materials: 20, technology: 15, logistics: 10 },
+  { month: "Month 1.5", personnel: 58, materials: 35, technology: 25, logistics: 18 },
+  { month: "Month 2", personnel: 72, materials: 52, technology: 38, logistics: 28 },
+];
+
+const stakeholderEngagementData = [
+  { stakeholder: "Govt Officials", meetings: 12, engagement: 85 },
+  { stakeholder: "NGO Partners", meetings: 18, engagement: 92 },
+  { stakeholder: "Community Leaders", meetings: 25, engagement: 78 },
+  { stakeholder: "Health Workers", meetings: 32, engagement: 88 },
+  { stakeholder: "Construction Unions", meetings: 15, engagement: 72 },
+];
+
+const districtSurveyDetailData = [
+  { district: "Bangalore Urban", completed: 85, pending: 15, target: 138000 },
+  { district: "Bangalore Rural", completed: 72, pending: 28, target: 84000 },
+  { district: "Mysore", completed: 90, pending: 10, target: 96000 },
+  { district: "Mandya", completed: 65, pending: 35, target: 54000 },
+  { district: "Hassan", completed: 78, pending: 22, target: 105000 },
+  { district: "Tumkur", completed: 82, pending: 18, target: 90000 },
 ];
 
 export default function Phase1Dashboard() {
@@ -587,6 +629,271 @@ export default function Phase1Dashboard() {
                   dataKey="utilized"
                   fill="hsl(var(--primary))"
                   name="Utilized"
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 7: IEC Material Distribution Breakdown */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <PieChart className="w-5 h-5 text-warning" />
+              IEC Material Distribution
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <PieChart>
+                <Pie
+                  data={iecMaterialDistributionPieData}
+                  cx="50%"
+                  cy="50%"
+                  labelLine={false}
+                  label={({ name, percent }) =>
+                    `${name} ${(percent * 100).toFixed(0)}%`
+                  }
+                  outerRadius={80}
+                  fill="#8884d8"
+                  dataKey="value"
+                >
+                  {iecMaterialDistributionPieData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
+                  formatter={(value: number) => [
+                    `${value.toLocaleString()} units`,
+                    "Quantity",
+                  ]}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 8: Phase 1 Progress Timeline */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Activity className="w-5 h-5 text-primary" />
+              Progress Timeline - All Activities
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <LineChart data={progressTimelineData}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
+                <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
+                />
+                <Legend />
+                <Line
+                  type="monotone"
+                  dataKey="planning"
+                  stroke="hsl(var(--primary))"
+                  strokeWidth={2}
+                  name="Planning"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="survey"
+                  stroke="hsl(var(--success))"
+                  strokeWidth={2}
+                  name="Survey"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="iec"
+                  stroke="hsl(var(--warning))"
+                  strokeWidth={2}
+                  name="IEC Development"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="training"
+                  stroke="hsl(var(--info))"
+                  strokeWidth={2}
+                  name="Training Prep"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 9: Resource Allocation Over Time */}
+        <Card className="col-span-1 lg:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="w-5 h-5 text-info" />
+              Resource Allocation Timeline
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <AreaChart data={resourceAllocationData}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
+                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
+                />
+                <Legend />
+                <Area
+                  type="monotone"
+                  dataKey="personnel"
+                  stackId="1"
+                  stroke="hsl(var(--primary))"
+                  fill="hsl(var(--primary))"
+                  fillOpacity={0.8}
+                  name="Personnel"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="materials"
+                  stackId="1"
+                  stroke="hsl(var(--success))"
+                  fill="hsl(var(--success))"
+                  fillOpacity={0.8}
+                  name="Materials"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="technology"
+                  stackId="1"
+                  stroke="hsl(var(--warning))"
+                  fill="hsl(var(--warning))"
+                  fillOpacity={0.8}
+                  name="Technology"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="logistics"
+                  stackId="1"
+                  stroke="hsl(var(--info))"
+                  fill="hsl(var(--info))"
+                  fillOpacity={0.8}
+                  name="Logistics"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 10: Stakeholder Engagement Metrics */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="w-5 h-5 text-success" />
+              Stakeholder Engagement
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={stakeholderEngagementData}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
+                <XAxis
+                  dataKey="stakeholder"
+                  stroke="hsl(var(--muted-foreground))"
+                  angle={-45}
+                  textAnchor="end"
+                  height={90}
+                  tick={{ fontSize: 10 }}
+                />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
+                />
+                <Legend />
+                <Bar
+                  dataKey="meetings"
+                  fill="hsl(var(--primary))"
+                  name="Meetings Held"
+                />
+                <Bar
+                  dataKey="engagement"
+                  fill="hsl(var(--success))"
+                  name="Engagement Score"
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Chart 11: District-wise Survey Completion Details */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <FileText className="w-5 h-5 text-primary" />
+              District Survey Completion
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={districtSurveyDetailData}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                />
+                <XAxis
+                  dataKey="district"
+                  stroke="hsl(var(--muted-foreground))"
+                  angle={-45}
+                  textAnchor="end"
+                  height={90}
+                  tick={{ fontSize: 10 }}
+                />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "8px",
+                  }}
+                  formatter={(value, name) => [
+                    `${value}%`,
+                    name === "completed" ? "Completed" : "Pending",
+                  ]}
+                />
+                <Legend />
+                <Bar
+                  dataKey="completed"
+                  fill="hsl(var(--success))"
+                  name="Completed %"
+                />
+                <Bar
+                  dataKey="pending"
+                  fill="hsl(var(--muted))"
+                  name="Pending %"
                 />
               </BarChart>
             </ResponsiveContainer>
