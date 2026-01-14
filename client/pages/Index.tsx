@@ -24,8 +24,9 @@ import { cn } from "@/lib/utils";
 import Phase1Dashboard from "@/components/dashboards/Phase1Dashboard";
 import Phase2Dashboard from "@/components/dashboards/Phase2Dashboard";
 import Phase3Dashboard from "@/components/dashboards/Phase3Dashboard";
+import Phase4Dashboard from "@/components/dashboards/Phase4Dashboard";
 
-type Phase = "overview" | "phase1" | "phase2" | "phase3";
+type Phase = "overview" | "phase1" | "phase2" | "phase3" | "phase4";
 
 interface PhaseData {
   name: string;
@@ -63,6 +64,13 @@ const phaseData: Record<Phase, PhaseData> = {
     status: "pending",
     startDate: "Month 6",
     endDate: "Month 9",
+  },
+  phase4: {
+    name: "Scalability",
+    progress: 0,
+    status: "pending",
+    startDate: "Month 10",
+    endDate: "Year 3",
   },
 };
 
@@ -402,6 +410,7 @@ export default function Index() {
             {activePhase === "phase1" && <Phase1Dashboard />}
             {activePhase === "phase2" && <Phase2Dashboard />}
             {activePhase === "phase3" && <Phase3Dashboard />}
+            {activePhase === "phase4" && <Phase4Dashboard />}
 
             {/* Field Configurator */}
             <Card>
